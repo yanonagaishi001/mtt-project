@@ -1,0 +1,947 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The MTT Project — drill agenda</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#F6F2EA">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="MTT Project">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-512.png">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F6F2EA; --card:#FFFDF8; --ink:#141413; --body:#3A3832; --mute:#5E5B54;
+  --rule:#D8D2C4; --soft:#E9E4D8;
+  --l1:#1E5945; --l2:#1D4E6B; --l3:#8A6310; --l4:#BF3B2B; --l5:#141413;
+  --ok:#1E5945; --warn:#8A6310; --bad:#BF3B2B;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,system-ui,-apple-system,sans-serif;font-size:15px;line-height:1.5}
+h1,h2,h3{font-family:Archivo,sans-serif;letter-spacing:-0.02em;margin:0}
+button{font-family:inherit;font-size:inherit;cursor:pointer}
+input,select,textarea{font-family:inherit;font-size:14px;color:var(--ink);background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:8px 10px;width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--ink);outline-offset:-1px}
+textarea{resize:vertical;min-height:62px}
+label{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);font-family:'IBM Plex Mono',monospace;margin-bottom:4px}
+.mono{font-family:'IBM Plex Mono',monospace}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px 80px}
+
+header{border-bottom:2px solid var(--ink);background:var(--paper);position:sticky;top:0;z-index:20}
+.hbar{max-width:1040px;margin:0 auto;padding:14px 20px 0;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.brand{font-family:Archivo,sans-serif;font-weight:900;font-size:19px;letter-spacing:-0.02em}
+.sub{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+nav{max-width:1040px;margin:0 auto;padding:10px 20px 0;display:flex;gap:4px;flex-wrap:wrap}
+nav button{background:none;border:0;border-bottom:3px solid transparent;padding:8px 12px;font-weight:600;font-size:14px;color:var(--mute)}
+nav button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--ink)}
+
+.card{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:18px}
+.row{display:flex;gap:16px;flex-wrap:wrap}
+.col{flex:1 1 300px;min-width:0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.sec{margin-top:26px}
+.sechead{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);padding-bottom:7px;border-bottom:1px solid var(--ink);margin-bottom:14px}
+.lead{color:var(--body);font-size:14px}
+
+.btn{background:var(--ink);color:var(--paper);border:0;border-radius:7px;padding:10px 16px;font-weight:600}
+.btn:hover{background:#000}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:none;color:var(--ink);border:1.5px solid var(--ink)}
+.btn.sm{padding:6px 11px;font-size:13px}
+
+.pill{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:10.5px;font-weight:600;letter-spacing:.06em;padding:2px 7px;border-radius:999px;color:#fff;white-space:nowrap}
+.L1{background:var(--l1)}.L2{background:var(--l2)}.L3{background:var(--l3)}.L4{background:var(--l4)}.L5{background:var(--l5)}
+.tag{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:10.5px;padding:2px 7px;border-radius:4px;background:var(--soft);color:var(--body);white-space:nowrap}
+
+.block{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--rule);border-radius:9px;padding:13px 15px;background:var(--card);margin-bottom:9px}
+.block.done{background:#EFF3EF;border-color:#BBCDC2}
+.block .n{font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:12px;color:var(--mute);width:66px;flex-shrink:0;padding-top:2px}
+.block .bd{flex:1;min-width:0}
+.block .ttl{font-family:Archivo,sans-serif;font-weight:800;font-size:15px}
+.block .meta{font-size:12.5px;color:var(--mute);margin-top:3px}
+.chk{width:28px;height:28px;flex-shrink:0;border:2px solid var(--ink);border-radius:6px;background:none;padding:0;display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--paper)}
+.chk.on{background:var(--l1);border-color:var(--l1)}
+
+.bar{height:9px;background:var(--soft);border-radius:999px;overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--ink)}
+.kpi{font-family:Archivo,sans-serif;font-weight:900;font-size:30px;line-height:1}
+.kpilab{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-top:4px}
+
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th{text-align:left;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);font-weight:500;padding:0 8px 6px 0;border-bottom:1.5px solid var(--ink)}
+td{padding:8px 8px 8px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.num{text-align:right;font-family:'IBM Plex Mono',monospace}
+
+.verdict{display:inline-block;font-family:Archivo,sans-serif;font-weight:800;font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:5px;color:#fff}
+.v-fine{background:var(--ok)}.v-close{background:var(--warn)}.v-mistake{background:var(--bad)}
+
+.note{background:var(--soft);border-radius:8px;padding:12px 14px;font-size:13px;color:var(--body)}
+.warnbox{border:1.5px solid var(--l3);border-radius:8px;padding:12px 14px;font-size:13px;color:var(--body);background:#FBF6E9}
+.err{border:1.5px solid var(--bad);border-radius:8px;padding:12px 14px;font-size:13px;color:#7A2418;background:#FBEDEB}
+.hidden{display:none !important}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid var(--rule);border-top-color:var(--ink);border-radius:50%;animation:sp .7s linear infinite;vertical-align:-2px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.status{font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--mute)}
+.leakrow{display:flex;align-items:center;gap:10px;margin-bottom:7px}
+.leakrow .nm{flex:1 1 auto;min-width:0;font-size:13px}
+.leakrow .ct{font-family:'IBM Plex Mono',monospace;font-size:12px;width:26px;text-align:right}
+.leakrow .bb{width:140px;height:14px;background:var(--soft);border-radius:3px;overflow:hidden;flex-shrink:0}
+.leakrow .bb>i{display:block;height:100%;background:var(--l4)}
+.handcard{border:1px solid var(--rule);border-radius:9px;padding:14px;background:var(--card);margin-bottom:10px}
+.small{font-size:12.5px;color:var(--mute)}
+.spotrow{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--rule)}
+.spotrow .sb{flex:1;min-width:0}
+.spotrow.on .sn{text-decoration:line-through;color:var(--mute)}
+.sn{font-size:13.5px;font-weight:500}
+@media (max-width:600px){ .block .n{width:52px} .leakrow .bb{width:80px} .chk{width:40px;height:40px;font-size:20px} .spotrow{padding:10px 0} }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hbar">
+    <div class="brand">The MTT Project</div>
+    <div class="sub">Drill agenda &amp; hand review</div>
+    <div style="flex:1"></div>
+    <div class="sub" id="storestat">starting…</div>
+  </div>
+  <div class="hbar" style="padding-top:0">
+    <div class="small" id="savestate" style="color:#8A6310"></div>
+  </div>
+  <nav role="tablist">
+    <button role="tab" id="t-today" aria-selected="true">Today</button>
+    <button role="tab" id="t-log" aria-selected="false">Log a hand</button>
+    <button role="tab" id="t-leaks" aria-selected="false">Leaks</button>
+    <button role="tab" id="t-spots" aria-selected="false">Spots</button>
+    <button role="tab" id="t-gtow" aria-selected="false">GTO Wizard</button>
+  </nav>
+</header>
+
+<div class="wrap">
+
+<!-- ================= TODAY ================= -->
+<section id="v-today">
+  <div class="sec">
+    <div class="row" style="align-items:flex-end">
+      <div class="col">
+        <h1 style="font-size:34px" id="dayname">Today</h1>
+        <div class="lead" id="daysub">Building your session…</div>
+      </div>
+      <div style="flex:0 0 auto;display:flex;gap:22px">
+        <div><div class="kpi" id="k-hands">0</div><div class="kpilab">hands today</div></div>
+        <div><div class="kpi" id="k-spots">0</div><div class="kpilab">spots cleared</div></div>
+        <div><div class="kpi" id="k-logged">0</div><div class="kpilab">hands logged</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sechead">Today&rsquo;s blocks</div>
+    <div id="blocks"></div>
+    <div id="restday" class="note hidden"></div>
+  </div>
+
+  <div class="sec">
+    <div class="sechead">Your data</div>
+    <div class="card">
+      <div class="lead" id="datawhere"></div>
+      <div style="margin-top:11px;display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn sm" id="b-export">Download a backup</button>
+        <button class="btn ghost sm" id="b-import">Restore from a backup</button>
+        <input type="file" id="f-restore" accept="application/json,.json" style="display:none">
+      </div>
+      <div class="small" id="backupmsg" style="margin-top:8px"></div>
+    </div>
+  </div>
+
+  <div class="sec row">
+    <div class="col">
+      <div class="sechead">Where you are</div>
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px">
+          <div><span class="pill" id="lvlpill">L1</span> <b id="lvlname" style="font-size:14px"></b></div>
+          <div class="mono small" id="lvlcount"></div>
+        </div>
+        <div class="bar"><i id="lvlbar" style="width:0%"></i></div>
+        <div class="small" style="margin-top:9px" id="gatetext"></div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="sechead">Warm-up comes from</div>
+      <div class="card">
+        <div id="warmsrc" class="lead">No mistakes logged yet, so the warm-up repeats yesterday&rsquo;s main spot. Log a hand and tomorrow&rsquo;s warm-up targets your newest leak.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= LOG ================= -->
+<section id="v-log" class="hidden">
+  <div class="sec">
+    <h1 style="font-size:34px">Log a hand</h1>
+    <div class="lead">Fill in what you remember. Nothing here is required except the hand itself and what you were unsure about.</div>
+  </div>
+
+  <div class="sec row">
+    <div class="col" style="flex:1 1 440px">
+      <div class="sechead">The hand</div>
+      <div class="card">
+        <div class="grid2">
+          <div><label for="f-date">Date</label><input type="date" id="f-date"></div>
+          <div><label for="f-where">Setting</label><select id="f-where"><option>Live</option><option>Online</option></select></div>
+          <div><label for="f-stage">Stage</label><select id="f-stage">
+            <option>Early levels</option><option>Mid tournament</option><option>Approaching the bubble</option>
+            <option>The bubble</option><option>Just after the bubble</option><option>Final three tables</option>
+            <option>Final two tables</option><option>Final table</option><option>Heads-up</option>
+          </select></div>
+          <div><label for="f-stack">Effective stack (bb)</label><input type="number" id="f-stack" min="1" step="0.5" placeholder="e.g. 38"></div>
+          <div><label for="f-pos">Your seat</label><select id="f-pos"></select></div>
+          <div><label for="f-vpos">Their seat</label><select id="f-vpos"></select></div>
+        </div>
+        <div style="margin-top:12px"><label for="f-hand">Your hand</label><input id="f-hand" placeholder="e.g. A♠Q♦, or AQo"></div>
+        <div style="margin-top:12px"><label for="f-pre">Preflop action</label><textarea id="f-pre" placeholder="e.g. I open 2.2 from CO, BB 3-bets to 9, I call"></textarea></div>
+        <div class="grid2" style="margin-top:12px">
+          <div><label for="f-flop">Flop + action</label><textarea id="f-flop" placeholder="K♠7♦2♣ — they c-bet 1/3, I call"></textarea></div>
+          <div><label for="f-turn">Turn + action</label><textarea id="f-turn" placeholder="4♥ — check, check"></textarea></div>
+        </div>
+        <div class="grid2" style="margin-top:12px">
+          <div><label for="f-river">River + action</label><textarea id="f-river" placeholder="J♠ — they bet 3/4, I ..."></textarea></div>
+          <div><label for="f-result">How it ended</label><textarea id="f-result" placeholder="I called, they had KQ"></textarea></div>
+        </div>
+        <div style="margin-top:12px"><label for="f-q">What you were unsure about</label><textarea id="f-q" placeholder="Should I ever be calling the river here, or is this a clean fold given the stage?"></textarea></div>
+        <div style="margin-top:12px"><label for="f-spot">Drill spot this belongs to (optional)</label><select id="f-spot"></select></div>
+      </div>
+    </div>
+
+    <div class="col" style="flex:1 1 300px">
+      <div class="sechead">Exact math</div>
+      <div class="card">
+        <div class="small" style="margin-bottom:11px">Arithmetic, not judgment. These are computed and always correct.</div>
+        <div class="grid3">
+          <div><label for="m-pot">Pot before</label><input type="number" id="m-pot" step="0.1" placeholder="bb"></div>
+          <div><label for="m-bet">Their bet</label><input type="number" id="m-bet" step="0.1" placeholder="bb"></div>
+          <div><label for="m-in">You have in</label><input type="number" id="m-in" step="0.1" placeholder="bb"></div>
+        </div>
+        <div class="grid2" style="margin-top:10px">
+          <div><label for="m-stack">Your stack left</label><input type="number" id="m-stack" step="0.1" placeholder="bb (for SPR)"></div>
+          <div><label for="m-bounty">Bounty worth</label><input type="number" id="m-bounty" step="0.1" placeholder="bb (PKO)"></div>
+        </div>
+        <div id="mathout" style="margin-top:14px"></div>
+      </div>
+
+      <div class="sec">
+        <div class="sechead">Review</div>
+        <div class="card">
+          <button class="btn" id="btn-analyze" style="width:100%">Analyze this hand</button>
+          <div class="small" style="margin-top:9px" id="analyse-note">A coach&rsquo;s read grounded in theory, not a solver output. The math above is exact; the judgment is not.</div>
+          <div id="analyse-out" style="margin-top:14px"></div>
+          <div style="margin-top:12px;display:flex;gap:8px">
+            <button class="btn ghost sm" id="btn-save" style="flex:1">Save to log</button>
+            <button class="btn ghost sm" id="btn-clear">Clear</button>
+          </div>
+          <div class="small" id="savemsg" style="margin-top:8px"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= LEAKS ================= -->
+<section id="v-leaks" class="hidden">
+  <div class="sec">
+    <h1 style="font-size:34px">Leaks</h1>
+    <div class="lead">Every hand you log, aggregated. One hand is an anecdote; the same tag three times is a habit.</div>
+  </div>
+  <div id="leak-empty" class="sec note hidden">Nothing logged yet. Once you have a handful of hands in, this page starts showing which mistakes repeat.</div>
+  <div id="leak-body" class="hidden">
+    <div class="sec">
+      <div class="sechead">Your top leak</div>
+      <div class="card" id="topleak"></div>
+    </div>
+    <div class="sec row">
+      <div class="col">
+        <div class="sechead">By pattern</div>
+        <div id="bypattern"></div>
+      </div>
+      <div class="col">
+        <div class="sechead">By stage</div>
+        <div id="bystage"></div>
+        <div class="sechead" style="margin-top:22px">By drill group</div>
+        <div id="bygroup"></div>
+      </div>
+    </div>
+    <div class="sec">
+      <div class="sechead">Logged hands</div>
+      <div id="handlist"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SPOTS ================= -->
+<section id="v-spots" class="hidden">
+  <div class="sec">
+    <h1 style="font-size:34px">The 123 spots</h1>
+    <div class="lead">Tick a spot when you have cleared the gate on it: accuracy has plateaued and you can state its borders without opening the solution.</div>
+  </div>
+  <div class="sec">
+    <div class="row">
+      <div class="col" style="flex:0 0 auto"><label for="s-filter">Show</label><select id="s-filter" style="width:auto"><option value="all">Every level</option><option value="1">L1 preflop chip EV</option><option value="2">L2 postflop chip EV</option><option value="3">L3 ICM preflop</option><option value="4">L4 final table</option><option value="5">L5 bounties and custom</option></select></div>
+      <div class="col" style="flex:0 0 auto"><label for="s-todo">Hide</label><select id="s-todo" style="width:auto"><option value="no">Nothing</option><option value="yes">Hide the ticked ones</option></select></div>
+    </div>
+  </div>
+  <div class="sec" id="spotlist"></div>
+</section>
+
+<!-- ================= GTO WIZARD ================= -->
+<section id="v-gtow" class="hidden">
+  <div class="sec">
+    <h1 style="font-size:34px">Push these into GTO&nbsp;Wizard</h1>
+    <div class="lead">Built from the drill you exported, so every one of them carries the same 72 settings your working drill does. Only the fields that had to change were changed.</div>
+  </div>
+
+  <div class="sec card">
+    <div style="font-family:Archivo,sans-serif;font-weight:800;font-size:15px">How to load one</div>
+    <div class="lead" style="margin-top:5px">Hit <b>Copy code</b>, then in GTO Wizard go to <b>Practice &rsaquo; Drills &rsaquo; My Drills</b>, press the <b>import</b> icon next to NEW, and paste. Or hit <b>Open in trainer</b> to load the settings straight away and save it from there.</div>
+    <div class="warnbox" style="margin-top:11px">Two things to expect. Every drill uses <span class="mono">MTTGeneral_8m</span> because that is the format your export used, so they are eight-handed chip-EV spots. And they carry your export's average-stack filter; if a shallow drill comes up with nothing to play, open its settings and clear that filter.</div>
+    <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn sm" id="g-all">Copy all 59 as one array</button>
+      <span class="small" style="align-self:center">Worth a try if the importer takes a list. If it refuses, copy them one at a time.</span>
+    </div>
+  </div>
+
+  <div class="sec" id="gtowlist"></div>
+
+  <div class="sec">
+    <div class="sechead">Not included, and why</div>
+    <div class="card lead">
+      <p style="margin:0 0 9px"><b>Every ICM drill.</b> Levels 3 and 4 need a tournament-stage solution, and the <span class="mono">gametype</span> string that selects one encodes a specific payout structure. I have seen only two of them in the wild and will not guess at the rest. Build one bubble or final-table drill in GTO Wizard, export it, and send me the code. That one string is all I need to generate the remaining 26.</p>
+      <p style="margin:0 0 9px"><b>Limped and multiway pots.</b> These need a preflop action tree with limps in it, which the export format expresses as an explicit action string I have no verified example of.</p>
+      <p style="margin:0"><b>Paired and monotone board filters.</b> I have confirmed values for <span class="mono">flop_suits</span> and the card filters, but not for <span class="mono">flop_paired</span>. Those two textures are easier to set by hand than to guess.</p>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<script>
+"use strict";
+
+/* ---------------- data ---------------- */
+const GROUPS=["Opening","Big blind defence","Flatting","3-betting","Facing 3-bets","4-bet and 5-bet","Short stack","Multiway and limped","Single raised pots","Board textures","3-bet and 4-bet pots","Turns and rivers","By depth","Mid tournament","Bubble","Closing in","Final table","Heads-up","Bounties","Custom solutions"];
+const SCOPES=["Preflop only","Postflop only","Full hands"];
+const LEVELNAMES={1:"Preflop, chip EV",2:"Postflop, chip EV",3:"ICM preflop",4:"Final table",5:"Bounties and custom"};
+const RAW=[
+[1,"RFI, every seat",1,0,"100bb",0,"5"],[2,"RFI, every seat",1,0,"60bb",0,"5"],[3,"RFI, every seat",1,0,"40bb",0,"5"],[4,"RFI, every seat",1,0,"25bb",0,"5"],[5,"RFI, every seat",1,0,"20bb",0,"5"],[6,"RFI, every seat",1,0,"15bb",0,"5"],[7,"RFI, every seat",1,0,"12bb",0,"5"],[8,"RFI, every seat",1,0,"10bb",0,"8"],
+[9,"Small blind RFI, raise or fold",1,0,"100bb",0,"5"],[10,"Small blind RFI, raise or fold",1,0,"40bb",0,"5"],[11,"Small blind RFI, raise or fold",1,0,"20bb",0,"5"],[12,"Small blind limp and raise strategy",1,0,"100bb",0,"5"],
+[13,"BB vs UTG open",1,1,"100bb",0,"6"],[14,"BB vs lojack or hijack open",1,1,"100bb",0,"6"],[15,"BB vs cutoff open",1,1,"100bb",0,"6"],[16,"BB vs button open",1,1,"100bb",0,"6"],[17,"BB vs small blind open",1,1,"100bb",0,"6"],[18,"BB vs late opens",1,1,"40bb",0,"6"],[19,"BB vs late opens",1,1,"20bb",0,"6"],[20,"BB vs a min-raise",1,1,"12bb",0,"8"],
+[21,"Button calling range vs early open",1,2,"100bb",0,"6"],[22,"Button calling range vs cutoff open",1,2,"100bb",0,"6"],[23,"Cutoff vs early open",1,2,"100bb",0,"6"],[24,"Hijack and lojack vs UTG open",1,2,"100bb",0,"6"],[25,"Small blind vs cutoff or button open",1,2,"100bb",0,"6"],[26,"Cold-calling behind another caller",1,2,"100bb",0,"9"],
+[27,"3-bet from the blinds vs late opens",1,3,"100bb",0,"6"],[28,"3-bet in position vs early opens",1,3,"100bb",0,"6"],[29,"3-bet in position vs late opens",1,3,"100bb",0,"6"],[30,"3-bet sizing, in and out of position",1,3,"100bb",0,"6"],[31,"3-bet or fold, no flatting",1,3,"40bb",0,"6"],[32,"3-bet jam over an open",1,3,"25bb",0,"8"],[33,"3-bet jam over an open",1,3,"15bb",0,"8"],[34,"Squeeze vs an open and a caller",1,3,"100bb",0,"6"],
+[35,"Early position facing a 3-bet",1,4,"100bb",0,"7"],[36,"Button facing a small blind 3-bet",1,4,"100bb",0,"7"],[37,"Button facing a big blind 3-bet",1,4,"100bb",0,"7"],[38,"Cutoff facing a button 3-bet",1,4,"100bb",0,"7"],[39,"Facing a 3-bet",1,4,"60bb",0,"7"],[40,"Facing a 3-bet, 4-bet jam threshold",1,4,"40bb",0,"7"],
+[41,"4-betting ranges and sizing",1,5,"100bb",0,"7"],[42,"Facing a 4-bet",1,5,"100bb",0,"7"],[43,"4-bet jam",1,5,"50bb",0,"7"],[44,"5-bet jam ranges",1,5,"100bb",0,"7"],
+[45,"Open-jam, every seat",1,6,"15bb",0,"8"],[46,"Open-jam, every seat",1,6,"10bb",0,"8"],[47,"Open-jam, every seat",1,6,"7bb",0,"8"],[48,"Calling a jam from the big blind",1,6,"15bb",0,"8"],[49,"Calling a jam from the big blind",1,6,"10bb",0,"8"],[50,"Calling a jam from the small blind",1,6,"10bb",0,"8"],[51,"Blind versus blind push and fold",1,6,"under 8bb",0,"8"],[52,"Mid stack facing a late-position jam",1,6,"20bb",0,"8"],
+[53,"Multiway preflop decisions",1,7,"100bb",0,"9"],[54,"Isolating one limper",1,7,"100bb",0,"9"],[55,"Isolating two or more limpers",1,7,"100bb",0,"9"],[56,"Over-limping from late position",1,7,"100bb",0,"9"],[57,"Facing a limp-reraise",1,7,"100bb",0,"9"],
+[58,"Big blind defence vs button, full hands",2,8,"100bb",2,"10"],[59,"Big blind defence vs early position, full hands",2,8,"100bb",2,"10"],[60,"Playing postflop in position",2,8,"100bb",1,"10"],[61,"Playing postflop out of position",2,8,"100bb",1,"10"],[62,"C-betting as the raiser, in position",2,8,"100bb",1,"10"],[63,"C-betting as the raiser, out of position",2,8,"100bb",1,"10"],[64,"Facing a c-bet in position",2,8,"100bb",1,"11"],[65,"Check-raising as the big blind",2,8,"100bb",1,"11"],
+[66,"Ace-high dry boards",2,9,"100bb",1,"10"],[67,"King and queen-high dry boards",2,9,"100bb",1,"10"],[68,"Paired boards",2,9,"100bb",1,"10"],[69,"Broadway coordinated boards",2,9,"100bb",1,"10"],[70,"Low connected boards",2,9,"100bb",1,"10"],[71,"Monotone boards",2,9,"100bb",1,"10"],[72,"Two-tone dynamic boards",2,9,"100bb",1,"10"],
+[73,"3-bet pots in position",2,10,"100bb",1,"13"],[74,"3-bet pots out of position",2,10,"100bb",1,"13"],[75,"3-bet pots",2,10,"60bb",2,"13"],[76,"3-bet pots",2,10,"40bb",2,"13"],[77,"4-bet pots",2,10,"100bb",2,"13"],
+[78,"Turn barrelling decisions",2,11,"100bb",1,"12"],[79,"Turn check-backs and give-ups",2,11,"100bb",1,"12"],[80,"River value betting",2,11,"100bb",1,"12"],[81,"River bluffing and blockers",2,11,"100bb",1,"12"],[82,"Overbet spots",2,11,"100bb",1,"12"],[83,"Facing a river raise",2,11,"100bb",1,"12"],
+[84,"General full hands, deep",2,12,"100bb+",2,"10–13"],[85,"General full hands, middling",2,12,"40 to 60bb",2,"10–13"],[86,"General full hands, short",2,12,"20 to 30bb",2,"10–13"],[87,"Multiway postflop",2,12,"100bb",1,"9"],
+[88,"Half the field left, all stack sizes",3,13,"mixed",0,"14"],[89,"A third of the field left, all stack sizes",3,13,"mixed",0,"14"],
+[90,"Near the bubble as the big stack",3,14,"bubble",0,"15"],[91,"Near the bubble as a mid stack",3,14,"bubble",0,"15"],[92,"Near the bubble as the short stack",3,14,"bubble",0,"15"],[93,"Bubble, calling a jam",3,14,"bubble",0,"15"],[94,"Bubble, 3-bet jamming",3,14,"bubble",0,"15"],[95,"Bubble, opening from late position",3,14,"bubble",0,"15"],
+[96,"Final three tables, 30 to 40bb average",3,15,"final 3 tables",0,"15"],[97,"Final three tables, 20 to 25bb average",3,15,"final 3 tables",0,"15"],[98,"Final two tables, 30 to 40bb average",3,15,"final 2 tables",0,"16"],[99,"Final two tables, 20 to 25bb average",3,15,"final 2 tables",0,"16"],[100,"Final two tables as the short stack",3,15,"final 2 tables",0,"16"],[101,"Final two tables as the big stack",3,15,"final 2 tables",0,"16"],[102,"Satellite bubble",3,15,"satellite",0,"14"],
+[103,"Final table, nine-handed",4,16,"final table",0,"16"],[104,"Final table, eight-handed",4,16,"final table",0,"16"],[105,"Final table, seven-handed",4,16,"final table",0,"16"],[106,"Final table, six-handed",4,16,"final table",0,"16"],[107,"Final table, five-handed",4,16,"final table",0,"16"],[108,"Final table, four-handed",4,16,"final table",0,"16"],[109,"Final table, three-handed",4,16,"final table",0,"16"],
+[110,"Heads-up",4,17,"40 to 60bb",2,"16"],[111,"Heads-up",4,17,"25 to 30bb",2,"16"],[112,"Heads-up",4,17,"15 to 20bb",2,"16"],[113,"Heads-up push and fold",4,17,"under 15bb",0,"16"],
+[114,"PKO preflop when you cover",5,18,"mixed",0,"17"],[115,"PKO preflop when you are covered",5,18,"mixed",0,"17"],[116,"PKO, calling a jam with a bounty live",5,18,"15 to 25bb",0,"17"],[117,"PKO, isolating a short stack",5,18,"mixed",0,"17"],[118,"PKO final table",5,18,"final table",0,"17"],
+[119,"Custom: field that limps too much",5,19,"100bb",2,"18"],[120,"Custom: field that over-folds to c-bets",5,19,"100bb",2,"18"],[121,"Custom: field that never folds the river",5,19,"100bb",2,"18"],[122,"Custom: field that under-3-bets",5,19,"100bb",2,"18"],[123,"Your own hand histories, re-drilled",5,19,"mixed",2,"19"]
+];
+const SPOTS=RAW.map(r=>({id:r[0],name:r[1],level:r[2],group:GROUPS[r[3]],depth:r[4],scope:SCOPES[r[5]],page:r[6]}));
+const BYID={}; SPOTS.forEach(s=>BYID[s.id]=s);
+
+const LEAKS=["Calling too wide preflop","Folding too much preflop","Opening range wrong","3-betting too little","Calling 3-bets too wide","Ignoring ICM or risk premium","Calling off on the bubble","Not jamming when short","Min-raise-folding when short","Over-c-betting","Under-c-betting","Barrelling without equity","Giving up too early","Bluffing a station","Missing thin value","Paying off a dominated hand","Over-defending out of position","Playing multiway like heads-up","Wrong bet size","Stack-off threshold wrong","Bounty math ignored","No clear leak"];
+const SEATS=["UTG","UTG+1","Lojack","Hijack","Cutoff","Button","Small blind","Big blind"];
+
+/* ---------------- storage ---------------- */
+let db=null, sample=null, MEM={settings:{},progress:{},hands:[]}, useLocal=false;
+const LS="mttproj.v1";
+function lsRead(){ try{const r=localStorage.getItem(LS); if(r) MEM=Object.assign(MEM,JSON.parse(r));}catch(e){} }
+function lsWrite(){ try{localStorage.setItem(LS,JSON.stringify(MEM));}catch(e){} }
+
+const DIRTY={progress:{},days:{}};   // touched here, so boot must not overwrite it
+function note(msg){ const n=el("savestate"); if(n) n.textContent=msg||""; }
+function withTimeout(p,ms){
+  return Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error("slow")),ms||6000))]);
+}
+// Writes never block the redraw. MEM changes first, the screen updates, the
+// write goes out afterwards and reports only if it fails.
+function push(path,data,label){
+  lsWrite();
+  if(!db){ return; }
+  withTimeout(db.doc(path).set(data)).then(()=>note("")).catch(()=>{
+    note("Saved on this device. "+(label||"That change")+" has not reached your account yet.");
+  });
+}
+function saveProgress(id,obj){
+  MEM.progress[id]=Object.assign({},MEM.progress[id]||{},obj);
+  DIRTY.progress[id]=1;
+  push("progress/s"+id,MEM.progress[id],"That tick");
+}
+function saveHand(h){
+  MEM.hands.push(h);
+  push("hands/"+h.id,h,"That hand");
+}
+function saveDay(key,obj){
+  MEM.settings["day_"+key]=obj;
+  DIRTY.days[key]=1;
+  push("days/"+key,obj,"That tick");
+}
+
+async function boot(){
+  const stat=document.getElementById("storestat");
+  let settled=false;
+  const timer=setTimeout(()=>{ if(!settled){ settled=true; useLocal=true; lsRead(); stat.textContent="offline storage"; render(); } },10000);
+  try{
+    db=await claude.use("db");
+  }catch(e){ db=null; }
+  try{ sample=await claude.use("sample"); }catch(e){ sample=null; }
+  if(settled) return;
+  settled=true; clearTimeout(timer);
+  if(db){
+    stat.textContent="synced to your account";
+    try{
+      const ps=await withTimeout(db.collection("progress").get(),9000);
+      ps.docs.forEach(d=>{ const n=d.id.replace(/^s/,""); if(!DIRTY.progress[n]) MEM.progress[n]=d.data(); });
+      const hs=await withTimeout(db.collection("hands").get(),9000);
+      const ids={}; MEM.hands.forEach(h=>ids[h.id]=1);
+      hs.docs.map(d=>d.data()).forEach(h=>{ if(!ids[h.id]) MEM.hands.push(h); });
+      MEM.hands.sort((a,b)=>(a.ts||0)-(b.ts||0));
+      const dk=dayKey();
+      const dd=await withTimeout(db.doc("days/"+dk).get(),9000);
+      if(dd.exists&&!DIRTY.days[dk]) MEM.settings["day_"+dk]=dd.data();
+    }catch(e){ note("Could not reach your saved data just now. Anything you tick is kept on this device and will go up when it reconnects."); }
+  } else { useLocal=true; lsRead(); stat.textContent="this device only"; }
+  if(!sample) document.getElementById("analyse-note").textContent="Hand review is unavailable in this view, so the form saves your hand and the math without a written read.";
+  render();
+}
+
+/* ---------------- helpers ---------------- */
+function el(id){ return document.getElementById(id); }
+function txt(tag,cls,s){ const e=document.createElement(tag); if(cls)e.className=cls; if(s!==undefined)e.textContent=s; return e; }
+function dayKey(d){ d=d||new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+function isDone(id){ return !!(MEM.progress[id]&&MEM.progress[id].done); }
+function levelOf(){ for(let L=1;L<=5;L++){ if(SPOTS.some(s=>s.level===L&&!isDone(s.id))) return L; } return 5; }
+function pickSpots(L,n,offset){
+  const todo=SPOTS.filter(s=>s.level===L&&!isDone(s.id));
+  const pool=todo.length?todo:SPOTS.filter(s=>s.level===L);
+  // Group by name first: the eight RFI depths are one family, so two blocks
+  // never land on the same drill just at a different stack size.
+  const fams=[], seen={};
+  pool.forEach(s=>{ if(!(s.name in seen)){ seen[s.name]=fams.length; fams.push([]); } fams[seen[s.name]].push(s); });
+  const d=dayOfYear()+(offset||0);
+  const out=[];
+  for(let i=0;i<n;i++){
+    const f=fams[((d*2+i)%fams.length+fams.length)%fams.length];
+    out.push(f[((d+i)%f.length+f.length)%f.length]);
+  }
+  return out;
+}
+function mainFor(offset){
+  const d=new Date(); d.setDate(d.getDate()+offset);
+  const plan=DAYPLAN[d.getDay()];
+  if(!plan||plan.rest) return null;
+  const p=pickSpots(levelOf(),2,offset);
+  return plan.alt?p[1]:p[0];
+}
+function dayOfYear(){ const n=new Date(); return Math.floor((n-new Date(n.getFullYear(),0,0))/86400000); }
+function lastLeakSpot(){
+  for(let i=MEM.hands.length-1;i>=0;i--){ const h=MEM.hands[i]; if(h.spotId&&BYID[h.spotId]&&h.verdict!=="fine") return h; }
+  return null;
+}
+
+/* ---------------- agenda ---------------- */
+const DAYPLAN={
+ 1:{label:"New spot, preflop only",a:"pre",b:"pre",two:false},
+ 2:{label:"Same spot, full hands",a:"pre",b:"full",two:false},
+ 3:{label:"Second spot, preflop only",a:"pre",b:"pre",two:false,alt:true},
+ 4:{label:"Second spot, full hands",a:"pre",b:"full",two:false,alt:true},
+ 5:{label:"Close decisions only, both spots",a:"close",b:"close",two:true},
+ 6:{label:"Play. No drills at all",rest:"play"},
+ 0:{label:"Read the week's log, then one closed-book range test",rest:"review"}
+};
+function buildDay(){
+  const d=new Date(), wd=d.getDay(), plan=DAYPLAN[wd], L=levelOf();
+  const picks=pickSpots(L,3);
+  const main=plan&&plan.alt?picks[1]:picks[0];
+  const second=plan&&plan.alt?picks[0]:picks[1];
+  const leak=lastLeakSpot();
+  const warm=leak?BYID[leak.spotId]:(mainFor(-1)||picks[2]);
+  const cooled=SPOTS.filter(s=>isDone(s.id));
+  const cool=cooled.length?cooled[dayOfYear()%cooled.length]:picks[2];
+  if(plan.rest) return {rest:plan.rest,label:plan.label,wd:wd,blocks:[]};
+  const sc=k=>k==="pre"?"Preflop only":k==="full"?"Full hands":"Close decisions filter";
+  // Core B: the second spot on a two-spot day; the same spot deeper on a full-hands day;
+  // otherwise a sibling depth of the same drill, which is where the borders live.
+  let bSpot=main, bWhy="The same spot, taken through more streets";
+  if(plan.two){ bSpot=second; bWhy="The second spot of the week"; }
+  else if(plan.a===plan.b){
+    const fam=SPOTS.filter(s=>s.name===main.name&&s.id!==main.id&&s.level===main.level);
+    if(fam.length){ bSpot=fam[dayOfYear()%fam.length]; bWhy="The same drill one depth away. The border between them is the lesson"; }
+    else { bSpot=second; bWhy="A second spot, since the first one only exists at one depth"; }
+  }
+  return {wd:wd,label:plan.label,rest:null,blocks:[
+    {id:"warm",n:"40 hands",title:warm.name,sub:warm.depth+" · Preflop only",why:leak?"Your newest logged leak":"Yesterday's main spot",spotId:warm.id},
+    {id:"coreA",n:"70 hands",title:main.name,sub:main.depth+" · "+sc(plan.a),why:"This week's spot, narrowed as far as the filters allow",spotId:main.id},
+    {id:"coreB",n:"60 hands",title:bSpot.name,sub:bSpot.depth+" · "+sc(plan.b),why:bWhy,spotId:bSpot.id},
+    {id:"cool",n:"30 hands",title:cool.name,sub:cool.depth+" · mixed",why:"Something older. This is where you find out what stuck",spotId:cool.id},
+    {id:"review",n:"20 min",title:"Review and log",sub:"Every blunder, one line each",why:"Tomorrow's warm-up comes straight off this",spotId:null}
+  ]};
+}
+
+/* ---------------- render ---------------- */
+let CUR=null;
+function render(){ renderToday(); renderSpots(); renderLeaks(); fillSelects(); renderGtow(); }
+
+function renderToday(){
+  const day=buildDay(), key=dayKey(), saved=MEM.settings["day_"+key]||{done:{}};
+  CUR=day;
+  const names=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+  el("dayname").textContent=names[day.wd];
+  el("daysub").textContent=day.label;
+  const host=el("blocks"); host.innerHTML="";
+  const rest=el("restday");
+  if(day.rest){
+    rest.classList.remove("hidden");
+    rest.textContent=day.rest==="play"
+      ? "Saturday is a playing day. No drills, no solver. Log any hand you are unsure about and it lands in Monday's warm-up."
+      : "Sunday is review. Read back the week's logged hands on the Leaks tab, then run one closed-book range test: write out a full range before you open the solution.";
+    el("k-hands").textContent="0";
+  } else {
+    rest.classList.add("hidden");
+    let total=0;
+    day.blocks.forEach(b=>{
+      const done=!!saved.done[b.id];
+      const m=parseInt(b.n,10); if(b.id!=="review"&&!isNaN(m)) total+=m;
+      const row=txt("div","block"+(done?" done":""));
+      const btn=txt("button","chk"+(done?" on":""),done?"✓":"");
+      btn.setAttribute("aria-label",(done?"Mark not done: ":"Mark done: ")+b.title);
+      // saveDay updates memory synchronously, then fires the write without
+      // blocking, so the redraw below always sees the new state.
+      btn.onclick=()=>{ saved.done[b.id]=!done; saveDay(key,saved); renderToday(); };
+      row.appendChild(btn);
+      row.appendChild(txt("div","n",b.n));
+      const bd=txt("div","bd");
+      bd.appendChild(txt("div","ttl",b.title));
+      bd.appendChild(txt("div","meta",b.sub));
+      bd.appendChild(txt("div","small",b.why));
+      const acts=drillActions(b.spotId,false);
+      if(acts) bd.appendChild(acts);
+      row.appendChild(bd);
+      host.appendChild(row);
+    });
+    el("k-hands").textContent=String(total);
+  }
+  el("k-spots").textContent=String(SPOTS.filter(s=>isDone(s.id)).length);
+  el("k-logged").textContent=String(MEM.hands.length);
+
+  const L=levelOf(), inL=SPOTS.filter(s=>s.level===L), doneL=inL.filter(s=>isDone(s.id)).length;
+  el("lvlpill").textContent="L"+L; el("lvlpill").className="pill L"+L;
+  el("lvlname").textContent=LEVELNAMES[L];
+  el("lvlcount").textContent=doneL+" of "+inL.length;
+  el("lvlbar").style.width=Math.round(doneL/inL.length*100)+"%";
+  el("gatetext").textContent="Climb when your accuracy stops improving and you can state each spot's borders without opening the solution. Plateauing is the signal, not boredom.";
+
+  const leak=lastLeakSpot();
+  const dw=el("datawhere");
+  if(dw) dw.textContent = db
+    ? "Saved to your Claude account, so this phone and your laptop show the same thing. A backup file is still worth keeping."
+    : "Saved in this browser on this device. It survives closing the app and restarting the phone, but it does not travel to your laptop, and clearing your browsing data erases it. Download a backup now and then.";
+  wireBackup();
+  el("warmsrc").textContent = leak
+    ? "Your last logged mistake was tagged “"+leak.leak+"”, so today's warm-up runs "+BYID[leak.spotId].name+" at "+BYID[leak.spotId].depth+"."
+    : "No mistakes logged yet, so the warm-up repeats today's main spot. Log a hand and tomorrow's warm-up targets your newest leak.";
+}
+
+function renderSpots(){
+  const host=el("spotlist"); host.innerHTML="";
+  const lf=el("s-filter").value, hide=el("s-todo").value==="yes";
+  let lastGroup=null;
+  SPOTS.forEach(s=>{
+    if(lf!=="all"&&String(s.level)!==lf) return;
+    const on=isDone(s.id);
+    if(hide&&on) return;
+    if(s.group!==lastGroup){
+      lastGroup=s.group;
+      const h=txt("div","sechead",s.group+"  ·  L"+s.level);
+      h.style.marginTop="20px"; host.appendChild(h);
+    }
+    const row=txt("div","spotrow"+(on?" on":""));
+    const btn=txt("button","chk"+(on?" on":""),on?"✓":"");
+    btn.setAttribute("aria-label",(on?"Untick: ":"Tick: ")+s.name);
+    btn.onclick=()=>{ saveProgress(s.id,{done:!on}); render(); };
+    row.appendChild(btn);
+    const bd=txt("div","sb");
+    bd.appendChild(txt("div","sn",s.name));
+    const meta=txt("div","small");
+    meta.appendChild(txt("span","tag",s.depth));
+    meta.appendChild(document.createTextNode(" "));
+    meta.appendChild(txt("span","tag",s.scope));
+    meta.appendChild(document.createTextNode(" "));
+    meta.appendChild(txt("span","tag","booklet p. "+s.page));
+    bd.appendChild(meta);
+    row.appendChild(bd);
+    host.appendChild(row);
+  });
+  if(!host.children.length) host.appendChild(txt("div","note","Nothing to show with those filters."));
+}
+
+function tally(arr){ const m={}; arr.forEach(k=>{ if(!k)return; m[k]=(m[k]||0)+1; }); return Object.entries(m).sort((a,b)=>b[1]-a[1]); }
+function barList(host,pairs,colour){
+  host.innerHTML="";
+  if(!pairs.length){ host.appendChild(txt("div","small","Nothing yet.")); return; }
+  const max=pairs[0][1];
+  pairs.forEach(([k,v])=>{
+    const r=txt("div","leakrow");
+    r.appendChild(txt("div","nm",k));
+    const bb=txt("div","bb"); const i=document.createElement("i");
+    i.style.width=Math.round(v/max*100)+"%"; if(colour)i.style.background=colour;
+    bb.appendChild(i); r.appendChild(bb);
+    r.appendChild(txt("div","ct",String(v)));
+    host.appendChild(r);
+  });
+}
+function renderLeaks(){
+  const hs=MEM.hands;
+  el("leak-empty").classList.toggle("hidden",hs.length>0);
+  el("leak-body").classList.toggle("hidden",hs.length===0);
+  if(!hs.length) return;
+  const bad=hs.filter(h=>h.verdict!=="fine");
+  const pat=tally(bad.map(h=>h.leak).filter(x=>x&&x!=="No clear leak"));
+  barList(el("bypattern"),pat);
+  barList(el("bystage"),tally(bad.map(h=>h.stage)),"#1D4E6B");
+  barList(el("bygroup"),tally(bad.map(h=>h.spotId&&BYID[h.spotId]?BYID[h.spotId].group:null)),"#8A6310");
+
+  const top=el("topleak"); top.innerHTML="";
+  if(pat.length){
+    const [name,count]=pat[0];
+    top.appendChild(txt("div","kpilab","Most repeated"));
+    const h=txt("h2",null,name); h.style.fontSize="24px"; h.style.marginTop="4px"; top.appendChild(h);
+    top.appendChild(txt("div","lead",count+" of your "+bad.length+" logged mistakes. "+(count>=3?"Three or more is a habit, not an accident. Drill it directly.":"Keep logging; two is still a coincidence.")));
+    const rel=SPOTS.filter(s=>bad.some(h=>h.leak===name&&h.spotId===s.id));
+    if(rel.length){
+      const d=txt("div","small"); d.style.marginTop="9px";
+      d.textContent="Showing up in: "+rel.map(s=>s.name+" ("+s.depth+")").join(" · ");
+      top.appendChild(d);
+    }
+  } else top.appendChild(txt("div","small","No tagged mistakes yet."));
+
+  const hl=el("handlist"); hl.innerHTML="";
+  hs.slice().reverse().slice(0,40).forEach(h=>{
+    const c=txt("div","handcard");
+    const head=document.createElement("div");
+    head.style.cssText="display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-bottom:7px";
+    if(h.verdict) head.appendChild(txt("span","verdict v-"+h.verdict,h.verdict));
+    head.appendChild(txt("span","tag",h.date||""));
+    if(h.hand) head.appendChild(txt("b",null,h.hand));
+    head.appendChild(txt("span","small",(h.pos||"")+" vs "+(h.vpos||"")+" · "+(h.stack?h.stack+"bb · ":"")+(h.stage||"")));
+    c.appendChild(head);
+    if(h.keyDecision) c.appendChild(txt("div",null,h.keyDecision));
+    if(h.reasoning){ const p=txt("div","small",h.reasoning); p.style.marginTop="5px"; c.appendChild(p); }
+    if(h.better){ const p=txt("div",null,h.better); p.style.cssText="margin-top:7px;font-weight:500"; c.appendChild(p); }
+    if(h.heuristic){ const p=txt("div","note",h.heuristic); p.style.marginTop="8px"; c.appendChild(p); }
+    const f=document.createElement("div"); f.style.cssText="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap";
+    if(h.leak) f.appendChild(txt("span","tag",h.leak));
+    if(h.spotId&&BYID[h.spotId]) f.appendChild(txt("span","tag",BYID[h.spotId].name));
+    c.appendChild(f);
+    hl.appendChild(c);
+  });
+}
+
+/* ---------------- maths ---------------- */
+function num(id){ const v=parseFloat(el(id).value); return isNaN(v)?null:v; }
+function pct(x){ return (x*100).toFixed(1)+"%"; }
+function renderMath(){
+  const pot=num("m-pot"), bet=num("m-bet"), mine=num("m-in")||0, stack=num("m-stack"), bounty=num("m-bounty");
+  const out=el("mathout"); out.innerHTML="";
+  const add=(k,v,note)=>{
+    const r=document.createElement("div");
+    r.style.cssText="display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--rule)";
+    r.appendChild(txt("div",null,k));
+    r.appendChild(txt("div","mono",v));
+    out.appendChild(r);
+    if(note){ const n=txt("div","small",note); n.style.margin="3px 0 7px"; out.appendChild(n); }
+  };
+  if(pot===null||bet===null||bet<=0){ out.appendChild(txt("div","small","Enter the pot before the bet and the size you are facing.")); return; }
+  const call=Math.max(bet-mine,0);
+  const finalPot=pot+bet+call;
+  if(call>0){ add("Equity to call",pct(call/finalPot),"You put in "+call.toFixed(1)+"bb to win a pot of "+finalPot.toFixed(1)+"bb."); }
+  add("Minimum defence",pct(pot/(pot+bet)),"The most of your range you may fold against a balanced bettor. Against someone who never bluffs, fold far more.");
+  add("Their bluff breaks even at",pct(bet/(pot+bet)),"How often that size needs you to fold, if it is a bluff.");
+  if(stack!==null&&pot>0) add("SPR after the call",(stack/finalPot).toFixed(1),(stack/finalPot)<2?"Low. One pair is a stack-off.":(stack/finalPot)>6?"High. One pair is a showdown, not a pot to build.":"Middling. Top pair gets there in two or three bets.");
+  if(bounty!==null&&bounty>0&&call>0){
+    const withB=call/(finalPot+bounty);
+    add("With the bounty",pct(withB),"Worth "+(call/finalPot*100-withB*100).toFixed(1)+" points of equity. Only if you cover them.");
+  }
+}
+
+/* ---------------- analysis ---------------- */
+function gather(){
+  return {
+    date:el("f-date").value||dayKey(), where:el("f-where").value, stage:el("f-stage").value,
+    stack:el("f-stack").value, pos:el("f-pos").value, vpos:el("f-vpos").value,
+    hand:el("f-hand").value.trim(), pre:el("f-pre").value.trim(), flop:el("f-flop").value.trim(),
+    turn:el("f-turn").value.trim(), river:el("f-river").value.trim(), result:el("f-result").value.trim(),
+    q:el("f-q").value.trim(), spotId:parseInt(el("f-spot").value,10)||null
+  };
+}
+function mathLines(){
+  const pot=num("m-pot"), bet=num("m-bet"), mine=num("m-in")||0, bounty=num("m-bounty");
+  if(pot===null||bet===null||bet<=0) return "none supplied";
+  const call=Math.max(bet-mine,0), fp=pot+bet+call;
+  let s=[];
+  if(call>0) s.push("Equity needed to call: "+pct(call/fp)+" (calling "+call.toFixed(1)+"bb into a final pot of "+fp.toFixed(1)+"bb)");
+  s.push("Minimum defence frequency: "+pct(pot/(pot+bet)));
+  s.push("Their bluff breaks even if you fold "+pct(bet/(pot+bet)));
+  if(bounty>0&&call>0) s.push("With a bounty worth "+bounty+"bb, equity needed falls to "+pct(call/(fp+bounty)));
+  return s.join("; ");
+}
+async function analyze(){
+  if(!sample){ return; }
+  const g=gather(), out=el("analyse-out"), btn=el("btn-analyze");
+  if(!g.hand&&!g.pre){ out.innerHTML=""; out.appendChild(txt("div","warnbox","Add at least your hand and the preflop action before asking for a read.")); return; }
+  btn.disabled=true; out.innerHTML="";
+  const load=txt("div","small"); load.innerHTML='<span class="spin"></span> Reading the hand…'; out.appendChild(load);
+  const spotList=SPOTS.map(s=>s.id+". "+s.name+" ["+s.depth+"]").join("\n");
+  const prompt=
+"You are a tournament poker coach reviewing one hand for a serious player preparing for the WSOP. Be direct and specific. Return JSON only.\n\n"+
+"HAND\n"+
+"Setting: "+g.where+"\nStage: "+g.stage+"\nEffective stack: "+(g.stack||"not given")+" bb\n"+
+"Hero seat: "+g.pos+"\nOpponent seat: "+g.vpos+"\nHero holds: "+(g.hand||"not given")+"\n"+
+"Preflop: "+(g.pre||"not given")+"\nFlop: "+(g.flop||"n/a")+"\nTurn: "+(g.turn||"n/a")+"\nRiver: "+(g.river||"n/a")+"\n"+
+"Outcome: "+(g.result||"not given")+"\nHero's own question: "+(g.q||"none stated")+"\n\n"+
+"COMPUTED (exact, already correct, use these and do not recompute): "+mathLines()+"\n\n"+
+"Judge the hand on stack depth, position, tournament stage and ICM where it applies. Where the stage carries a real risk premium, say so and say which way it pushes. Be honest when the line was fine: do not manufacture a mistake. If the information is too thin to judge, say that in the reasoning, set verdict to \"close\" and confidence to \"low\". This is a read grounded in theory, not a solver output, so never state exact solver frequencies as fact.\n\n"+
+"Return JSON with exactly these keys:\n"+
+"keyDecision: one sentence naming the street and the decision that actually mattered.\n"+
+"verdict: one of \"fine\", \"close\", \"mistake\".\n"+
+"reasoning: two to four sentences, specific about ranges and about why depth or stage changes it.\n"+
+"better: what to do instead, or what to keep doing if the line was fine. One or two sentences.\n"+
+"heuristic: one portable rule under 20 words.\n"+
+"leak: exactly one of "+JSON.stringify(LEAKS)+"\n"+
+"spotId: the integer id of the single best matching drill spot from the list below.\n"+
+"confidence: \"high\", \"medium\" or \"low\".\n\n"+
+"DRILL SPOTS\n"+spotList;
+  try{
+    const r=await sample.json(prompt,{modelTier:"complex"});
+    out.innerHTML="";
+    if(!r||typeof r!=="object"){ out.appendChild(txt("div","err","That came back in a shape I could not read. Try again.")); btn.disabled=false; return; }
+    LASTREAD=r;
+    const head=document.createElement("div");
+    head.style.cssText="display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-bottom:9px";
+    const v=String(r.verdict||"close").toLowerCase();
+    head.appendChild(txt("span","verdict v-"+(["fine","close","mistake"].includes(v)?v:"close"),v));
+    if(r.confidence) head.appendChild(txt("span","tag",r.confidence+" confidence"));
+    out.appendChild(head);
+    if(r.keyDecision){ const p=txt("div",null,String(r.keyDecision)); p.style.fontWeight="600"; out.appendChild(p); }
+    if(r.reasoning){ const p=txt("div","lead",String(r.reasoning)); p.style.marginTop="6px"; out.appendChild(p); }
+    if(r.better){ const p=txt("div","card",String(r.better)); p.style.cssText="margin-top:10px;padding:11px 13px;font-weight:500"; out.appendChild(p); }
+    if(r.heuristic){ const p=txt("div","note",String(r.heuristic)); p.style.marginTop="9px"; out.appendChild(p); }
+    const f=document.createElement("div"); f.style.cssText="margin-top:9px;display:flex;gap:6px;flex-wrap:wrap";
+    if(r.leak) f.appendChild(txt("span","tag",String(r.leak)));
+    const sid=parseInt(r.spotId,10);
+    if(BYID[sid]){ f.appendChild(txt("span","tag","Drill: "+BYID[sid].name)); el("f-spot").value=String(sid); }
+    out.appendChild(f);
+  }catch(e){
+    out.innerHTML="";
+    const code=e&&e.code?String(e.code):"";
+    out.appendChild(txt("div","err", code==="rate_limited" ? "Rate limited. Wait a moment and try again." : code==="not_granted" ? "Hand review is not available in this view. Your hand and the math still save." : "That did not come back. Try again in a moment."));
+  }
+  btn.disabled=false;
+}
+
+/* ---------------- form plumbing ---------------- */
+let LASTREAD=null;
+function fillSelects(){
+  const mk=(sel,list,extra)=>{ if(sel.options.length) return; (extra?extra.concat(list):list).forEach(v=>{ const o=document.createElement("option"); o.textContent=v; sel.appendChild(o); }); };
+  mk(el("f-pos"),SEATS); mk(el("f-vpos"),SEATS.concat(["Several players"]));
+  if(!el("f-vpos").dataset.set){ el("f-vpos").value="Big blind"; el("f-vpos").dataset.set="1"; }
+  const ss=el("f-spot");
+  if(!ss.options.length){
+    const o0=document.createElement("option"); o0.value=""; o0.textContent="— let the review pick —"; ss.appendChild(o0);
+    SPOTS.forEach(s=>{ const o=document.createElement("option"); o.value=String(s.id); o.textContent="L"+s.level+" · "+s.name+" ("+s.depth+")"; ss.appendChild(o); });
+  }
+  if(!el("f-date").value) el("f-date").value=dayKey();
+}
+function clearForm(){
+  ["f-hand","f-pre","f-flop","f-turn","f-river","f-result","f-q","f-stack","m-pot","m-bet","m-in","m-stack","m-bounty"].forEach(i=>el(i).value="");
+  el("f-spot").value=""; el("analyse-out").innerHTML=""; el("mathout").innerHTML=""; el("savemsg").textContent=""; LASTREAD=null;
+  renderMath();
+}
+async function doSave(){
+  const g=gather();
+  if(!g.hand&&!g.pre){ el("savemsg").textContent="Add at least your hand or the preflop action first."; return; }
+  const r=LASTREAD||{};
+  const sid=parseInt(r.spotId,10)||g.spotId||null;
+  const h=Object.assign({},g,{
+    id:"h"+Date.now()+Math.floor(Math.random()*999), ts:Date.now(),
+    verdict:(r.verdict||"close"), keyDecision:r.keyDecision||"", reasoning:r.reasoning||"",
+    better:r.better||"", heuristic:r.heuristic||"", leak:r.leak||"", confidence:r.confidence||"",
+    spotId:sid, math:mathLines()
+  });
+  saveHand(h);
+  el("savemsg").textContent="Saved. It is on the Leaks tab, and it feeds tomorrow's warm-up.";
+  render();
+}
+
+/* ---------------- GTO Wizard drills ---------------- */
+const GTOW={"base":{"fh_hero":"","fh_actions":"StartOfHand","fh_start_spot":"preflop","fh_trainer_mode":"stop_after_action","fh_trainer_grouping":"swv_grouping_none","fh_trainer_game_mode":"trainer_actions","fh_trainer_game_speed":"turbo","fh_trainer_tables":"1","fh_groups_selection":"manual","board":"","gametype":"MTTGeneral_8m","depth":"100.125","stacks":"","custree_id":"","solution_type":"gwiz","depth_list":"","stacks_list":"","average_stack":"200,160,130,100,80,70","gmff_stacks_type":"","gmff_opening_type":"","gmff_tournament_phase":"","gmff_players":"","gmff_variant":"","gmff_cash_drop":"","gmff_biggest_stack":"","gmff_depth":"","gmff_type":"","gmff_rake":"","gmff_opening_size":"","gmff__3bet_size":"","gmff_simplified_position":"","fh_hero_stack_type":"","fh_opponent":"","fh_alternate":"","fh_rel_positions":"","fh_random_board":"","fh_groups":"22,33,44,55,66,77,88,99,AA,KK,QQ,JJ,TT,AKs,AKo,AQs,AJs,AQo,KQs,ATs,AJo,KJs,KQo,QJs,KTs,A9s,ATo,QTs,A8s,JTs,A7s,A5s,KJo,K9s,A4s,A6s,Q9s,A3s,T9s,QJo,J9s,A2s,KTo,A9o,K8s,QTo,K7s,JTo,Q8s,K6s,T8s,A8o,J8s,K5s,98s,A5o,A7o,K4s,K9o,Q7s,K3s,Q6s,A4o,T7s,A6o,K2s,J7s,Q9o,T9o,Q5s,97s,A3o,J9o,87s,Q4s,Q3s,A2o,K8o,76s,Q2s,J6s,T6s,J5s,65s,96s,86s,54s,K7o,J4s,Q8o,T8o,J3s,J8o,K6o,75s,98o,J2s,T5s,K5o,T4s,64s,53s,85s,95s,T3s,K4o,T2s,43s,Q7o,74s,K3o,Q6o,T7o,J7o,97o,63s,87o,K2o,52s,Q5o,93s,84s,94s,42s,92s,Q4o,32s,73s,76o,Q3o,65o,54o,86o,T6o,Q2o,J6o,96o,62s,J5o,83s,82s,J4o,75o,J3o,72s,64o,53o,J2o,85o,T5o,95o,T4o,43o,T3o,T2o,74o,63o,52o,42o,84o,93o,94o,92o,32o,73o,62o,82o,83o,72o","fh_hands":"","fh_draws":"","fh_trainer_result":"","fh_trainer_result_chart":"","fh_trainer_autoplay":"3_sec","fh_trainer_timebank":"","fh_trainer_hero_frequency":"","fh_trainer_quick_result":"on","fh_trainer_learning_mode":"","fh_trainer_hero_range":"on","fh_trainer_equity_chart":"on","fh_trainer_opponent_range":"on","fh_trainer_ranges_comparison":"on","fh_trainer_hand_strength":"on","fh_trainer_total_frequency":"on","fh_trainer_category_hands":"on","fh_trainer_category_draws":"on","fh_trainer_hero_strategy":"","fh_trainer_rng_visible":"on","fh_trainer_streak_visible":"on","fh_rng":"","fh_trainer_session":"","flop_suits":"","flop_paired":"","flop_connectedness":"","flop_subset":"","flop_high_card":"","flop_mid_card":"","flop_low_card":"","turn_suit":"","turn_paired":"","turn_card":"","river_suit":"","river_paired":"","river_card":""},"drills":[{"n":"RFI 100bb - every seat","d":"Raise-first-in from every seat at 100bb. Preflop only, randomiser on.","o":{"fh_hero":"UTG,UTG+1,LJ,HJ,CO,BTN","fh_actions":"RFI","stacks":"100.125-80.125-90.125-110.125-120.125-105.125-70.125-85.125","fh_rng":"high"},"s":[1]},{"n":"RFI 60bb - every seat","d":"Raise-first-in from every seat at 60bb. Preflop only, randomiser on.","o":{"fh_hero":"UTG,UTG+1,LJ,HJ,CO,BTN","fh_actions":"RFI","depth":"60.125","stacks":"60.125-48.125-54.125-66.125-72.125-63.125-42.125-51.125","fh_rng":"high"},"s":[2]},{"n":"RFI 40bb - every seat","d":"Raise-first-in from every seat at 40bb. Preflop only, randomiser on.","o":{"fh_hero":"UTG,UTG+1,LJ,HJ,CO,BTN","fh_actions":"RFI","depth":"40.125","stacks":"40.125-32.125-36.125-44.125-48.125-42.125-28.125-34.125","fh_rng":"high"},"s":[3]},{"n":"RFI 25bb - every seat","d":"Raise-first-in from every seat at 25bb. Preflop only, randomiser on.","o":{"fh_hero":"UTG,UTG+1,LJ,HJ,CO,BTN","fh_actions":"RFI","depth":"25.125","stacks":"25.125-20.125-22.125-28.125-30.125-26.125-18.125-21.125","fh_rng":"high"},"s":[4]},{"n":"RFI 20bb - every seat","d":"Raise-first-in from every seat at 20bb. Preflop only, randomiser on.","o":{"fh_hero":"UTG,UTG+1,LJ,HJ,CO,BTN","fh_actions":"RFI","depth":"20.125","stacks":"20.125-16.125-18.125-22.125-24.125-21.125-14.125-17.125","fh_rng":"high"},"s":[5]},{"n":"RFI 15bb - every seat","d":"Raise-first-in from every seat at 15bb. Preflop only, randomiser on.","o":{"fh_hero":"UTG,UTG+1,LJ,HJ,CO,BTN","fh_actions":"RFI","depth":"15.125","stacks":"15.125-12.125-14.125-16.125-18.125-16.125-10.125-13.125","fh_rng":"high"},"s":[6]},{"n":"RFI 12bb - every seat","d":"Raise-first-in from every seat at 12bb. Preflop only, randomiser on.","o":{"fh_hero":"UTG,UTG+1,LJ,HJ,CO,BTN","fh_actions":"RFI","depth":"12.125","stacks":"12.125-10.125-11.125-13.125-14.125-13.125-8.125-10.125","fh_rng":"high"},"s":[7]},{"n":"RFI 10bb - every seat","d":"Raise-first-in from every seat at 10bb. Preflop only, randomiser on.","o":{"fh_hero":"UTG,UTG+1,LJ,HJ,CO,BTN","fh_actions":"RFI","depth":"10.125","stacks":"10.125-8.125-9.125-11.125-12.125-10.125-7.125-8.125","fh_rng":"high"},"s":[8]},{"n":"SB RFI 100bb","d":"Small blind opening strategy at 100bb, including any limping branch.","o":{"fh_hero":"SB","fh_actions":"RFI","stacks":"100.125-80.125-90.125-110.125-120.125-105.125-70.125-85.125","fh_rng":"high"},"s":[9,12]},{"n":"SB RFI 40bb","d":"Small blind opening strategy at 40bb, including any limping branch.","o":{"fh_hero":"SB","fh_actions":"RFI","depth":"40.125","stacks":"40.125-32.125-36.125-44.125-48.125-42.125-28.125-34.125","fh_rng":"high"},"s":[10]},{"n":"SB RFI 20bb","d":"Small blind opening strategy at 20bb, including any limping branch.","o":{"fh_hero":"SB","fh_actions":"RFI","depth":"20.125","stacks":"20.125-16.125-18.125-22.125-24.125-21.125-14.125-17.125","fh_rng":"high"},"s":[11]},{"n":"BB defence vs UTG 100bb","d":"Big blind defending vs UTG at 100bb. Preflop only.","o":{"fh_hero":"BB","fh_actions":"","stacks":"100.125-80.125-90.125-110.125-120.125-105.125-70.125-85.125","fh_opponent":"UTG","fh_rng":"high"},"s":[13]},{"n":"BB defence vs LJ and HJ 100bb","d":"Big blind defending vs LJ and HJ at 100bb. Preflop only.","o":{"fh_hero":"BB","fh_actions":"","stacks":"100.125-80.125-90.125-110.125-120.125-105.125-70.125-85.125","fh_opponent":"LJ,HJ","fh_rng":"high"},"s":[14]},{"n":"BB defence vs CO 100bb","d":"Big blind defending vs CO at 100bb. Preflop only.","o":{"fh_hero":"BB","fh_actions":"","stacks":"100.125-80.125-90.125-110.125-120.125-105.125-70.125-85.125","fh_opponent":"CO","fh_rng":"high"},"s":[15]},{"n":"BB defence vs BTN 100bb","d":"Big blind defending vs BTN at 100bb. Preflop only.","o":{"fh_hero":"BB","fh_actions":"","stacks":"100.125-80.125-90.125-110.125-120.125-105.125-70.125-85.125","fh_opponent":"BTN","fh_rng":"high"},"s":[16]},{"n":"BB defence vs SB 100bb","d":"Big blind defending vs SB at 100bb. Preflop only.","o":{"fh_hero":"BB","fh_actions":"","stacks":"100.125-80.125-90.125-110.125-120.125-105.125-70.125-85.125","fh_opponent":"SB","fh_rng":"high"},"s":[17]},{"n":"BB defence vs late 40bb","d":"Big blind defending vs late at 40bb. Preflop only.","o":{"fh_hero":"BB","fh_actions":"","depth":"40.125","stacks":"40.125-32.125-36.125-44.125-48.125-42.125-28.125-34.125","fh_opponent":"CO,BTN","fh_rng":"high"},"s":[18]},{"n":"BB defence vs late 20bb","d":"Big blind defending vs late at 20bb. Preflop only.","o":{"fh_hero":"BB","fh_actions":"","depth":"20.125","stacks":"20.125-16.125-18.125-22.125-24.125-21.125-14.125-17.125","fh_opponent":"CO,BTN","fh_rng":"high"},"s":[19]},{"n":"BB defence vs BTN 12bb","d":"Big blind defending vs BTN at 12bb. Preflop only.","o":{"fh_hero":"BB","fh_actions":"","depth":"12.125","stacks":"12.125-10.125-11.125-13.125-14.125-13.125-8.125-10.125","fh_opponent":"BTN","fh_rng":"high"},"s":[20]},{"n":"Flat or fold - BTN vs early 100bb","d":"Calling range for BTN vs early at 100bb. Preflop only.","o":{"fh_hero":"BTN","fh_actions":"","stacks":"100.125-80.125-90.125-110.125-120.125-105.125-70.125-85.125","fh_opponent":"UTG,UTG+1","fh_rng":"high"},"s":[21]},{"n":"Flat or fold - BTN vs CO 100bb","d":"Calling range for BTN vs CO at 100bb. Preflop only.","o":{"fh_hero":"BTN","fh_actions":"","stacks":"100.125-80.125-90.125-110.125-120.125-105.125-70.125-85.125","fh_opponent":"CO","fh_rng":"high"},"s":[22]},{"n":"Flat or fold - CO vs early 100bb","d":"Calling range for CO vs early at 100bb. Preflop only.","o":{"fh_hero":"CO","fh_actions":"","stacks":"100.125-80.125-90.125-110.125-120.125-105.125-70.125-85.125","fh_opponent":"UTG,UTG+1","fh_rng":"high"},"s":[23]},{"n":"Flat or fold - LJ and HJ vs UTG 100bb","d":"Calling range for LJ and HJ vs UTG at 100bb. Preflop only.","o":{"fh_hero":"LJ,HJ","fh_actions":"","stacks":"100.125-80.125-90.125-110.125-120.125-105.125-70.125-85.125","fh_opponent":"UTG","fh_rng":"high"},"s":[24]},{"n":"Flat or fold - SB vs late 100bb","d":"Calling range for SB vs late at 100bb. Preflop only.","o":{"fh_hero":"SB","fh_actions":"","stacks":"100.125-80.125-90.125-110.125-120.125-105.125-70.125-85.125","fh_opponent":"CO,BTN","fh_rng":"high"},"s":[25]},{"n":"3-bet blinds vs late 100bb","d":"Facing a single raise: 3-bet, flat or fold. Blinds vs late at 100bb.","o":{"fh_hero":"BB,SB","fh_actions":"vsSRP","stacks":"100.125-80.125-90.125-110.125-120.125-105.125-70.125-85.125","fh_opponent":"CO,BTN","fh_rng":"high"},"s":[27]},{"n":"3-bet in position vs early 100bb","d":"Facing a single raise: 3-bet, flat or fold. In position vs early at 100bb.","o":{"fh_hero":"CO,BTN","fh_actions":"vsSRP","stacks":"100.125-80.125-90.125-110.125-120.125-105.125-70.125-85.125","fh_opponent":"UTG,UTG+1","fh_rng":"high"},"s":[28]},{"n":"3-bet BTN vs CO 100bb","d":"Facing a single raise: 3-bet, flat or fold. Btn vs co at 100bb.","o":{"fh_hero":"BTN","fh_actions":"vsSRP","stacks":"100.125-80.125-90.125-110.125-120.125-105.125-70.125-85.125","fh_opponent":"CO","fh_rng":"high"},"s":[29]},{"n":"3-bet mixed seats 100bb","d":"Facing a single raise: 3-bet, flat or fold. Mixed seats at 100bb.","o":{"fh_hero":"BB,SB,CO,BTN","fh_actions":"vsSRP","stacks":"100.125-80.125-90.125-110.125-120.125-105.125-70.125-85.125","fh_rng":"high"},"s":[30]},{"n":"3-bet blinds vs late 40bb","d":"Facing a single raise: 3-bet, flat or fold. Blinds vs late at 40bb.","o":{"fh_hero":"BB,SB","fh_actions":"vsSRP","depth":"40.125","stacks":"40.125-32.125-36.125-44.125-48.125-42.125-28.125-34.125","fh_opponent":"CO,BTN","fh_rng":"high"},"s":[31]},{"n":"3-bet 3-bet jam 25bb","d":"Facing a single raise: 3-bet, flat or fold. 3-bet jam at 25bb.","o":{"fh_hero":"BB,SB","fh_actions":"vsSRP","depth":"25.125","stacks":"25.125-20.125-22.125-28.125-30.125-26.125-18.125-21.125","fh_opponent":"CO,BTN","fh_rng":"high"},"s":[32]},{"n":"3-bet 3-bet jam 15bb","d":"Facing a single raise: 3-bet, flat or fold. 3-bet jam at 15bb.","o":{"fh_hero":"BB,SB","fh_actions":"vsSRP","depth":"15.125","stacks":"15.125-12.125-14.125-16.125-18.125-16.125-10.125-13.125","fh_opponent":"CO,BTN","fh_rng":"high"},"s":[33]},{"n":"Facing a 3-bet - early position 100bb","d":"4-bet, call or fold after your open gets raised. Early position at 100bb.","o":{"fh_hero":"UTG,UTG+1,LJ","fh_actions":"vs3bet","stacks":"100.125-80.125-90.125-110.125-120.125-105.125-70.125-85.125","fh_rng":"high"},"s":[35]},{"n":"Facing a 3-bet - BTN vs SB 100bb","d":"4-bet, call or fold after your open gets raised. Btn vs sb at 100bb.","o":{"fh_hero":"BTN","fh_actions":"vs3bet","stacks":"100.125-80.125-90.125-110.125-120.125-105.125-70.125-85.125","fh_opponent":"SB","fh_rng":"high"},"s":[36]},{"n":"Facing a 3-bet - BTN vs BB 100bb","d":"4-bet, call or fold after your open gets raised. Btn vs bb at 100bb.","o":{"fh_hero":"BTN","fh_actions":"vs3bet","stacks":"100.125-80.125-90.125-110.125-120.125-105.125-70.125-85.125","fh_opponent":"BB","fh_rng":"high"},"s":[37]},{"n":"Facing a 3-bet - CO vs BTN 100bb","d":"4-bet, call or fold after your open gets raised. Co vs btn at 100bb.","o":{"fh_hero":"CO","fh_actions":"vs3bet","stacks":"100.125-80.125-90.125-110.125-120.125-105.125-70.125-85.125","fh_opponent":"BTN","fh_rng":"high"},"s":[38]},{"n":"Facing a 3-bet - every seat 60bb","d":"4-bet, call or fold after your open gets raised. Every seat at 60bb.","o":{"fh_hero":"UTG,UTG+1,LJ,HJ,CO,BTN","fh_actions":"vs3bet","depth":"60.125","stacks":"60.125-48.125-54.125-66.125-72.125-63.125-42.125-51.125","fh_rng":"high"},"s":[39]},{"n":"Facing a 3-bet - every seat 40bb","d":"4-bet, call or fold after your open gets raised. Every seat at 40bb.","o":{"fh_hero":"UTG,UTG+1,LJ,HJ,CO,BTN","fh_actions":"vs3bet","depth":"40.125","stacks":"40.125-32.125-36.125-44.125-48.125-42.125-28.125-34.125","fh_rng":"high"},"s":[40]},{"n":"4-betting ranges 100bb","d":"Which hands 4-bet for value and which block. 100bb, preflop only.","o":{"fh_hero":"UTG,UTG+1,LJ,HJ,CO,BTN","fh_actions":"vs3bet","stacks":"100.125-80.125-90.125-110.125-120.125-105.125-70.125-85.125","fh_rng":"high"},"s":[41]},{"n":"Facing a 4-bet 100bb","d":"5-bet, call or fold against a 4-bet. 100bb, preflop only.","o":{"fh_actions":"vs4bet","stacks":"100.125-80.125-90.125-110.125-120.125-105.125-70.125-85.125","fh_rng":"high"},"s":[42,44]},{"n":"4-bet jam 50bb","d":"Where the 4-bet becomes a jam. 50bb, preflop only.","o":{"fh_hero":"UTG,UTG+1,LJ,HJ,CO,BTN","fh_actions":"vs3bet","depth":"50.125","stacks":"50.125-40.125-45.125-55.125-60.125-52.125-35.125-42.125","fh_rng":"high"},"s":[43]},{"n":"Open-jam 15bb - every seat","d":"Push or fold from every seat at 15bb.","o":{"fh_hero":"UTG,UTG+1,LJ,HJ,CO,BTN","fh_actions":"RFI","depth":"15.125","stacks":"15.125-12.125-14.125-16.125-18.125-16.125-10.125-13.125","fh_rng":"high"},"s":[45]},{"n":"Open-jam 10bb - every seat","d":"Push or fold from every seat at 10bb.","o":{"fh_hero":"UTG,UTG+1,LJ,HJ,CO,BTN","fh_actions":"RFI","depth":"10.125","stacks":"10.125-8.125-9.125-11.125-12.125-10.125-7.125-8.125","fh_rng":"high"},"s":[46]},{"n":"Open-jam 7bb - every seat","d":"Push or fold from every seat at 7bb.","o":{"fh_hero":"UTG,UTG+1,LJ,HJ,CO,BTN","fh_actions":"RFI","depth":"7.125","stacks":"7.125-6.125-6.125-8.125-8.125-7.125-5.125-6.125","fh_rng":"high"},"s":[47]},{"n":"Calling a jam - big blind 15bb","d":"Call-off ranges facing an all-in at 15bb from the big blind.","o":{"fh_hero":"BB","fh_actions":"","depth":"15.125","stacks":"15.125-12.125-14.125-16.125-18.125-16.125-10.125-13.125","fh_rng":"high"},"s":[48]},{"n":"Calling a jam - big blind 10bb","d":"Call-off ranges facing an all-in at 10bb from the big blind.","o":{"fh_hero":"BB","fh_actions":"","depth":"10.125","stacks":"10.125-8.125-9.125-11.125-12.125-10.125-7.125-8.125","fh_rng":"high"},"s":[49]},{"n":"Calling a jam - small blind 10bb","d":"Call-off ranges facing an all-in at 10bb from the small blind.","o":{"fh_hero":"SB","fh_actions":"","depth":"10.125","stacks":"10.125-8.125-9.125-11.125-12.125-10.125-7.125-8.125","fh_rng":"high"},"s":[50]},{"n":"Blind vs blind 8bb","d":"Small blind jamming and big blind calling at 8bb.","o":{"fh_hero":"SB,BB","fh_actions":"","depth":"8.125","stacks":"8.125-6.125-7.125-9.125-10.125-8.125-6.125-7.125","fh_rng":"high"},"s":[51]},{"n":"Mid stack vs a late jam 20bb","d":"Facing an all-in from CO or BTN with 20bb.","o":{"fh_hero":"BB,SB","fh_actions":"","depth":"20.125","stacks":"20.125-16.125-18.125-22.125-24.125-21.125-14.125-17.125","fh_opponent":"CO,BTN","fh_rng":"high"},"s":[52]},{"n":"Full hands - BB vs BTN 100bb","d":"Preflop through river at 100bb, BB vs BTN. Play the whole hand before you look.","o":{"fh_hero":"BB","fh_trainer_mode":"stop_end_of_hand","fh_trainer_game_speed":"normal","stacks":"100.125-80.125-90.125-110.125-120.125-105.125-70.125-85.125","fh_opponent":"BTN","fh_rng":"high"},"s":[58]},{"n":"Full hands - BB vs early 100bb","d":"Preflop through river at 100bb, BB vs early. Play the whole hand before you look.","o":{"fh_hero":"BB","fh_trainer_mode":"stop_end_of_hand","fh_trainer_game_speed":"normal","stacks":"100.125-80.125-90.125-110.125-120.125-105.125-70.125-85.125","fh_opponent":"UTG,UTG+1","fh_rng":"high"},"s":[59]},{"n":"Full hands - in position 100bb","d":"Preflop through river at 100bb, in position. Play the whole hand before you look.","o":{"fh_hero":"CO,BTN","fh_trainer_mode":"stop_end_of_hand","fh_trainer_game_speed":"normal","stacks":"100.125-80.125-90.125-110.125-120.125-105.125-70.125-85.125","fh_rng":"high"},"s":[60,62,64]},{"n":"Full hands - out of position 100bb","d":"Preflop through river at 100bb, out of position. Play the whole hand before you look.","o":{"fh_hero":"SB,BB","fh_trainer_mode":"stop_end_of_hand","fh_trainer_game_speed":"normal","stacks":"100.125-80.125-90.125-110.125-120.125-105.125-70.125-85.125","fh_rng":"high"},"s":[61,63,65]},{"n":"Full hands - every seat 100bb","d":"Preflop through river at 100bb, every seat. Play the whole hand before you look.","o":{"fh_trainer_mode":"stop_end_of_hand","fh_trainer_game_speed":"normal","stacks":"100.125-80.125-90.125-110.125-120.125-105.125-70.125-85.125","fh_rng":"high"},"s":[84]},{"n":"Full hands - every seat 60bb","d":"Preflop through river at 60bb, every seat. Play the whole hand before you look.","o":{"fh_trainer_mode":"stop_end_of_hand","fh_trainer_game_speed":"normal","depth":"60.125","stacks":"60.125-48.125-54.125-66.125-72.125-63.125-42.125-51.125","fh_rng":"high"},"s":[85]},{"n":"Full hands - every seat 40bb","d":"Preflop through river at 40bb, every seat. Play the whole hand before you look.","o":{"fh_trainer_mode":"stop_end_of_hand","fh_trainer_game_speed":"normal","depth":"40.125","stacks":"40.125-32.125-36.125-44.125-48.125-42.125-28.125-34.125","fh_rng":"high"},"s":[86]},{"n":"Ace-high rainbow boards","d":"Full hands at 100bb filtered to ace-high rainbow boards.","o":{"fh_trainer_mode":"stop_end_of_hand","fh_trainer_game_speed":"normal","stacks":"100.125-80.125-90.125-110.125-120.125-105.125-70.125-85.125","fh_rng":"high","flop_suits":"rainbow","flop_high_card":"A"},"s":[66]},{"n":"King and queen-high rainbow boards","d":"Full hands at 100bb filtered to king and queen-high rainbow boards.","o":{"fh_trainer_mode":"stop_end_of_hand","fh_trainer_game_speed":"normal","stacks":"100.125-80.125-90.125-110.125-120.125-105.125-70.125-85.125","fh_rng":"high","flop_suits":"rainbow","flop_high_card":"K,Q"},"s":[67]},{"n":"Broadway coordinated boards","d":"Full hands at 100bb filtered to broadway coordinated boards.","o":{"fh_trainer_mode":"stop_end_of_hand","fh_trainer_game_speed":"normal","stacks":"100.125-80.125-90.125-110.125-120.125-105.125-70.125-85.125","fh_rng":"high","flop_high_card":"K,Q,J","flop_mid_card":"Q,J,T","flop_low_card":"T,9,8"},"s":[69]},{"n":"Two-tone boards with a flush draw","d":"Full hands at 100bb filtered to two-tone boards with a flush draw.","o":{"fh_trainer_mode":"stop_end_of_hand","fh_trainer_game_speed":"normal","stacks":"100.125-80.125-90.125-110.125-120.125-105.125-70.125-85.125","fh_rng":"high","flop_suits":"flush_draw"},"s":[72]}]};
+function uuid(){
+  if(crypto&&crypto.randomUUID) return crypto.randomUUID();
+  return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,c=>{
+    const r=Math.random()*16|0; return (c==="x"?r:(r&0x3|0x8)).toString(16);
+  });
+}
+function drillObj(d){
+  const q=Object.assign({},GTOW.base,d.o);
+  return {id:uuid(),query:q,name:d.n,description:d.d};
+}
+let SPOT2DRILL=null;
+function drillForSpot(id){
+  if(!GTOW||!id) return null;
+  if(!SPOT2DRILL){
+    SPOT2DRILL={};
+    GTOW.drills.forEach(d=>(d.s||[]).forEach(s=>{ if(!(s in SPOT2DRILL)) SPOT2DRILL[s]=d; }));
+  }
+  return SPOT2DRILL[id]||null;
+}
+function drillActions(spotId,compact){
+  const dr=drillForSpot(spotId);
+  const wrap=document.createElement("div");
+  wrap.style.cssText="margin-top:9px;display:flex;gap:6px;flex-wrap:wrap;align-items:center";
+  if(!dr){
+    if(!spotId) return null;
+    wrap.appendChild(txt("span","small","No generated drill yet. Set this one in the trainer by hand."));
+    return wrap;
+  }
+  const a=document.createElement("a");
+  a.href=trainerUrl(dr); a.target="_blank"; a.rel="noopener noreferrer";
+  a.className="btn sm"; a.style.textDecoration="none";
+  a.textContent="Open in trainer";
+  const cb=txt("button","btn ghost sm","Copy drill");
+  cb.onclick=()=>copyText(JSON.stringify(drillObj(dr)),cb,"Copy drill");
+  wrap.appendChild(a); wrap.appendChild(cb);
+  if(!compact) wrap.appendChild(txt("span","small",dr.n));
+  return wrap;
+}
+function trainerUrl(d){
+  const q=Object.assign({},GTOW.base,d.o), p=[];
+  Object.keys(q).forEach(k=>{ if(q[k]!=="") p.push(encodeURIComponent(k)+"="+encodeURIComponent(q[k])); });
+  return "https://app.gtowizard.com/practice/trainer?"+p.join("&");
+}
+async function copyText(s,btn,label){
+  let ok=false;
+  try{ await navigator.clipboard.writeText(s); ok=true; }
+  catch(e){
+    try{
+      const ta=document.createElement("textarea"); ta.value=s;
+      ta.style.cssText="position:fixed;top:-2000px;left:-2000px";
+      document.body.appendChild(ta); ta.focus(); ta.select();
+      ok=document.execCommand("copy"); document.body.removeChild(ta);
+    }catch(e2){ ok=false; }
+  }
+  if(btn){ const old=label||btn.textContent; btn.textContent=ok?"Copied":"Press Ctrl+C"; setTimeout(()=>{btn.textContent=old;},1600); }
+  return ok;
+}
+function renderGtow(){
+  const host=el("gtowlist"); if(!host||!GTOW) return;
+  host.innerHTML="";
+  let lastHead=null;
+  GTOW.drills.forEach(d=>{
+    const head=d.n.replace(/\s*\d+bb.*$/,"").replace(/\s*-\s*.*$/,"").trim()||"Drills";
+    if(head!==lastHead){ lastHead=head; const h=txt("div","sechead",head); h.style.marginTop="18px"; host.appendChild(h); }
+    const row=txt("div","block");
+    const bd=txt("div","bd");
+    bd.appendChild(txt("div","ttl",d.n));
+    bd.appendChild(txt("div","small",d.d));
+    const tags=document.createElement("div"); tags.style.cssText="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap";
+    const seenNames=[];
+    (d.s||[]).forEach(id=>{ const s=BYID[id]; if(s&&seenNames.indexOf(s.name)<0) seenNames.push(s.name); });
+    seenNames.slice(0,3).forEach(n=>tags.appendChild(txt("span","tag",n)));
+    if(seenNames.length>3) tags.appendChild(txt("span","tag","+"+(seenNames.length-3)+" more"));
+    bd.appendChild(tags);
+    row.appendChild(bd);
+    const acts=document.createElement("div");
+    acts.style.cssText="display:flex;flex-direction:column;gap:6px;flex-shrink:0";
+    const b1=txt("button","btn sm","Copy code");
+    b1.onclick=()=>copyText(JSON.stringify(drillObj(d)),b1,"Copy code");
+    const a=document.createElement("a");
+    a.href=trainerUrl(d); a.target="_blank"; a.rel="noopener noreferrer";
+    a.className="btn ghost sm"; a.style.cssText="text-decoration:none;text-align:center";
+    a.textContent="Open in trainer";
+    acts.appendChild(b1); acts.appendChild(a);
+    row.appendChild(acts);
+    host.appendChild(row);
+  });
+  const all=el("g-all");
+  if(all) all.onclick=()=>copyText(JSON.stringify(GTOW.drills.map(drillObj)),all,"Copy all 59 as one array");
+}
+
+/* ---------------- backup ---------------- */
+function bmsg(t){ const n=el("backupmsg"); if(n) n.textContent=t||""; }
+function doExport(){
+  try{
+    const blob=new Blob([JSON.stringify({v:1,saved:new Date().toISOString(),data:MEM},null,1)],{type:"application/json"});
+    const url=URL.createObjectURL(blob), a=document.createElement("a");
+    a.href=url; a.download="mtt-project-backup-"+dayKey()+".json";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(()=>URL.revokeObjectURL(url),4000);
+    bmsg("Backup downloaded. Keep it somewhere you will find it again.");
+  }catch(e){ bmsg("Could not build the backup file here."); }
+}
+function doImport(file){
+  const r=new FileReader();
+  r.onload=()=>{
+    try{
+      const j=JSON.parse(String(r.result));
+      const d=(j&&j.data)?j.data:j;
+      if(!d||typeof d!=="object") throw new Error("shape");
+      MEM.progress=Object.assign({},d.progress||{},MEM.progress);
+      MEM.settings=Object.assign({},d.settings||{},MEM.settings);
+      const seen={}; (MEM.hands||[]).forEach(h=>seen[h.id]=1);
+      (d.hands||[]).forEach(h=>{ if(h&&h.id&&!seen[h.id]){ MEM.hands.push(h); seen[h.id]=1; } });
+      MEM.hands.sort((a,b)=>(a.ts||0)-(b.ts||0));
+      lsWrite(); render();
+      bmsg("Restored. Anything already here was kept, and the backup was merged in alongside it.");
+    }catch(e){ bmsg("That file did not look like a backup from this app."); }
+  };
+  r.onerror=()=>bmsg("Could not read that file.");
+  r.readAsText(file);
+}
+function wireBackup(){
+  const ex=el("b-export"), im=el("b-import"), fi=el("f-restore");
+  if(ex) ex.onclick=doExport;
+  if(im&&fi){ im.onclick=()=>fi.click(); fi.onchange=()=>{ if(fi.files&&fi.files[0]) doImport(fi.files[0]); fi.value=""; }; }
+}
+if("serviceWorker" in navigator){
+  window.addEventListener("load",()=>{ navigator.serviceWorker.register("sw.js").catch(()=>{}); });
+}
+
+/* ---------------- nav ---------------- */
+const VIEWS=["today","log","leaks","spots","gtow"];
+VIEWS.forEach(v=>{
+  el("t-"+v).onclick=()=>{
+    VIEWS.forEach(w=>{ el("v-"+w).classList.toggle("hidden",w!==v); el("t-"+w).setAttribute("aria-selected",String(w===v)); });
+    window.scrollTo(0,0);
+  };
+});
+["m-pot","m-bet","m-in","m-stack","m-bounty"].forEach(i=>el(i).addEventListener("input",renderMath));
+el("s-filter").onchange=renderSpots; el("s-todo").onchange=renderSpots;
+el("btn-analyze").onclick=analyze;
+el("btn-save").onclick=doSave;
+el("btn-clear").onclick=clearForm;
+
+fillSelects(); renderMath(); render(); boot();
+</script>
+</body>
+</html>
