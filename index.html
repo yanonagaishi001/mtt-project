@@ -432,28 +432,15 @@ function txt(tag,cls,s){ const e=document.createElement(tag); if(cls)e.className
 function dayKey(d){ d=d||new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
 function isDone(id){ return !!(MEM.progress[id]&&MEM.progress[id].done); }
 function levelOf(){ for(let L=1;L<=5;L++){ if(SPOTS.some(s=>s.level===L&&!isDone(s.id))) return L; } return 5; }
-function pickSpots(L,n,offset){
-  const todo=SPOTS.filter(s=>s.level===L&&!isDone(s.id));
-  const pool=todo.length?todo:SPOTS.filter(s=>s.level===L);
-  // Group by name first: the eight RFI depths are one family, so two blocks
-  // never land on the same drill just at a different stack size.
-  const fams=[], seen={};
-  pool.forEach(s=>{ if(!(s.name in seen)){ seen[s.name]=fams.length; fams.push([]); } fams[seen[s.name]].push(s); });
-  const d=dayOfYear()+(offset||0);
-  const out=[];
-  for(let i=0;i<n;i++){
-    const f=fams[((d*2+i)%fams.length+fams.length)%fams.length];
-    out.push(f[((d+i)%f.length+f.length)%f.length]);
-  }
-  return out;
+// The 123 spots are already in curriculum order: opening, then blind defence,
+// flatting, 3-betting, facing 3-bets, 4-bets, short stack, multiway, then the
+// postflop, ICM, final-table and bounty levels. The agenda always works the
+// FRONT of that queue and only advances when a spot is marked cleared.
+function queueSpots(){
+  const todo=SPOTS.filter(s=>!isDone(s.id));
+  return todo.length?todo:SPOTS.slice();
 }
-function mainFor(offset){
-  const d=new Date(); d.setDate(d.getDate()+offset);
-  const plan=DAYPLAN[d.getDay()];
-  if(!plan||plan.rest) return null;
-  const p=pickSpots(levelOf(),2,offset);
-  return plan.alt?p[1]:p[0];
-}
+function clearedSpots(){ return SPOTS.filter(s=>isDone(s.id)); }
 function dayOfYear(){ const n=new Date(); return Math.floor((n-new Date(n.getFullYear(),0,0))/86400000); }
 function lastLeakSpot(){
   for(let i=MEM.hands.length-1;i>=0;i--){ const h=MEM.hands[i]; if(h.spotId&&BYID[h.spotId]&&h.verdict!=="fine") return h; }
@@ -462,39 +449,33 @@ function lastLeakSpot(){
 
 /* ---------------- agenda ---------------- */
 const DAYPLAN={
- 1:{label:"New spot, preflop only",a:"pre",b:"pre",two:false},
- 2:{label:"Same spot, full hands",a:"pre",b:"full",two:false},
- 3:{label:"Second spot, preflop only",a:"pre",b:"pre",two:false,alt:true},
- 4:{label:"Second spot, full hands",a:"pre",b:"full",two:false,alt:true},
- 5:{label:"Close decisions only, both spots",a:"close",b:"close",two:true},
+ 1:{label:"Two spots, at their own depth",a:"own",b:"next"},
+ 2:{label:"The same spot, all three streets",a:"own",b:"full"},
+ 3:{label:"Two spots, at their own depth",a:"own",b:"next"},
+ 4:{label:"The same spot, all three streets",a:"own",b:"full"},
+ 5:{label:"Close decisions only",a:"close",b:"close"},
  6:{label:"Play. No drills at all",rest:"play"},
  0:{label:"Read the week's log, then one closed-book range test",rest:"review"}
 };
 function buildDay(){
-  const d=new Date(), wd=d.getDay(), plan=DAYPLAN[wd], L=levelOf();
-  const picks=pickSpots(L,3);
-  const main=plan&&plan.alt?picks[1]:picks[0];
-  const second=plan&&plan.alt?picks[0]:picks[1];
+  const d=new Date(), wd=d.getDay(), plan=DAYPLAN[wd];
+  const q=queueSpots(), cleared=clearedSpots();
+  const main=q[0], second=q[1]||q[0];
   const leak=lastLeakSpot();
-  const warm=leak?BYID[leak.spotId]:(mainFor(-1)||picks[2]);
-  const cooled=SPOTS.filter(s=>isDone(s.id));
-  const cool=cooled.length?cooled[dayOfYear()%cooled.length]:picks[2];
-  if(plan.rest) return {rest:plan.rest,label:plan.label,wd:wd,blocks:[]};
-  const sc=k=>k==="pre"?"Preflop only":k==="full"?"Full hands":"Close decisions filter";
-  // Core B: the second spot on a two-spot day; the same spot deeper on a full-hands day;
-  // otherwise a sibling depth of the same drill, which is where the borders live.
-  let bSpot=main, bWhy="The same spot, taken through more streets";
-  if(plan.two){ bSpot=second; bWhy="The second spot of the week"; }
-  else if(plan.a===plan.b){
-    const fam=SPOTS.filter(s=>s.name===main.name&&s.id!==main.id&&s.level===main.level);
-    if(fam.length){ bSpot=fam[dayOfYear()%fam.length]; bWhy="The same drill one depth away. The border between them is the lesson"; }
-    else { bSpot=second; bWhy="A second spot, since the first one only exists at one depth"; }
-  }
-  return {wd:wd,label:plan.label,rest:null,blocks:[
-    {id:"warm",n:"40 hands",title:warm.name,sub:warm.depth+" · Preflop only",why:leak?"Your newest logged leak":"Yesterday's main spot",spotId:warm.id},
-    {id:"coreA",n:"70 hands",title:main.name,sub:main.depth+" · "+sc(plan.a),why:"This week's spot, narrowed as far as the filters allow",spotId:main.id},
-    {id:"coreB",n:"60 hands",title:bSpot.name,sub:bSpot.depth+" · "+sc(plan.b),why:bWhy,spotId:bSpot.id},
-    {id:"cool",n:"30 hands",title:cool.name,sub:cool.depth+" · mixed",why:"Something older. This is where you find out what stuck",spotId:cool.id},
+  const warm=leak?BYID[leak.spotId]:(cleared.length?cleared[cleared.length-1]:main);
+  const cool=cleared.length?cleared[dayOfYear()%cleared.length]:(q[2]||second);
+  const pos=SPOTS.length-q.length;
+  if(plan.rest) return {rest:plan.rest,label:plan.label,wd:wd,blocks:[],pos:pos};
+  // "own" keeps the spot's native scope, so a postflop spot is never forced preflop.
+  const scope=(s,k)=> k==="close" ? "Close decisions filter" : k==="full" ? "Full hands" : s.scope;
+  const bSpot = plan.b==="full" ? main : second;
+  const bWhy  = plan.b==="full" ? "The same spot, taken through all three streets"
+              : (bSpot.id===main.id ? "Only one spot left in the queue" : "The next spot after it");
+  return {wd:wd,label:plan.label,rest:null,pos:pos,blocks:[
+    {id:"warm",n:"40 hands",title:warm.name,sub:warm.depth+" · "+warm.scope,why:leak?"Your newest logged leak":(cleared.length?"The last spot you cleared":"Warming up on today's spot, since nothing is cleared yet"),spotId:warm.id},
+    {id:"coreA",n:"70 hands",title:main.name,sub:main.depth+" · "+scope(main,plan.a),why:"Next in the curriculum. Clear it to move on",spotId:main.id,teach:true},
+    {id:"coreB",n:"60 hands",title:bSpot.name,sub:bSpot.depth+" · "+scope(bSpot,plan.b),why:bWhy,spotId:bSpot.id,teach:true},
+    {id:"cool",n:"30 hands",title:cool.name,sub:cool.depth+" · mixed",why:cleared.length?"Something you already cleared. This is where you find out what stuck":"A look ahead at what is coming",spotId:cool.id},
     {id:"review",n:"20 min",title:"Review and log",sub:"Every blunder, one line each",why:"Tomorrow's warm-up comes straight off this",spotId:null}
   ]};
 }
@@ -537,6 +518,14 @@ function renderToday(){
       bd.appendChild(txt("div","small",b.why));
       const acts=drillActions(b.spotId,false);
       if(acts) bd.appendChild(acts);
+      if(b.teach&&b.spotId&&!isDone(b.spotId)){
+        const cw=document.createElement("div"); cw.style.cssText="margin-top:7px";
+        const cs=txt("button","btn ghost sm","Mark this spot cleared");
+        cs.onclick=()=>{ saveProgress(b.spotId,{done:true}); render(); };
+        cw.appendChild(cs);
+        cw.appendChild(txt("span","small","  Only once your accuracy has plateaued."));
+        bd.appendChild(cw);
+      }
       row.appendChild(bd);
       host.appendChild(row);
     });
@@ -550,7 +539,8 @@ function renderToday(){
   el("lvlname").textContent=LEVELNAMES[L];
   el("lvlcount").textContent=doneL+" of "+inL.length;
   el("lvlbar").style.width=Math.round(doneL/inL.length*100)+"%";
-  el("gatetext").textContent="Climb when your accuracy stops improving and you can state each spot's borders without opening the solution. Plateauing is the signal, not boredom.";
+  const qn=queueSpots(), posn=SPOTS.length-qn.length;
+  el("gatetext").textContent="Spot "+(posn+1)+" of "+SPOTS.length+" overall. After this comes "+(qn[1]?qn[1].name+" at "+qn[1].depth:"nothing, the list is finished")+". Clear a spot only once your accuracy has stopped improving and you can state its borders without opening the solution.";
 
   const leak=lastLeakSpot();
   const dw=el("datawhere");

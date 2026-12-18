@@ -1,5 +1,5 @@
 /* Offline shell. Bump CACHE whenever index.html changes. */
-const CACHE = "mtt-project-v1";
+const CACHE = "mtt-project-v2";
 const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", e => {
