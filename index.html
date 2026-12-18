@@ -365,6 +365,23 @@ const SEATS=["UTG","UTG+1","Lojack","Hijack","Cutoff","Button","Small blind","Bi
 
 /* ---------------- storage ---------------- */
 let db=null, sample=null, MEM={settings:{},progress:{},hands:[]}, useLocal=false;
+let BOOTED=false;   // until boot() resolves, claude.use() may not have answered yet
+function syncAnalyze(){
+  const b=document.getElementById("btn-analyze"), n=document.getElementById("analyse-note");
+  if(!b) return;
+  if(!BOOTED){
+    b.disabled=true; b.textContent="Starting up\u2026";
+    if(n) n.textContent="Connecting. The review button wakes up in a moment.";
+    return;
+  }
+  if(!sample){
+    b.disabled=true; b.textContent="Review unavailable here";
+    if(n) n.textContent="This copy has no link to Claude, so there is no written read. Your hand and every exact figure above still save to the log, and the Leaks tab still counts them. The Claude version of this app does the review.";
+    return;
+  }
+  b.disabled=false; b.textContent="Analyze this hand";
+  if(n) n.textContent="A coach\u2019s read grounded in theory, not a solver output. The math above is exact; the judgment is not.";
+}
 const LS="mttproj.v1";
 function lsRead(){ try{const r=localStorage.getItem(LS); if(r) MEM=Object.assign(MEM,JSON.parse(r));}catch(e){} }
 function lsWrite(){ try{localStorage.setItem(LS,JSON.stringify(MEM));}catch(e){} }
@@ -401,7 +418,7 @@ function saveDay(key,obj){
 async function boot(){
   const stat=document.getElementById("storestat");
   let settled=false;
-  const timer=setTimeout(()=>{ if(!settled){ settled=true; useLocal=true; lsRead(); stat.textContent="offline storage"; render(); } },10000);
+  const timer=setTimeout(()=>{ if(!settled){ settled=true; useLocal=true; lsRead(); stat.textContent="this device only"; BOOTED=true; syncAnalyze(); render(); } },10000);
   try{
     db=await claude.use("db");
   }catch(e){ db=null; }
@@ -422,7 +439,7 @@ async function boot(){
       if(dd.exists&&!DIRTY.days[dk]) MEM.settings["day_"+dk]=dd.data();
     }catch(e){ note("Could not reach your saved data just now. Anything you tick is kept on this device and will go up when it reconnects."); }
   } else { useLocal=true; lsRead(); stat.textContent="this device only"; }
-  if(!sample) document.getElementById("analyse-note").textContent="Hand review is unavailable in this view, so the form saves your hand and the math without a written read.";
+  BOOTED=true; syncAnalyze();
   render();
 }
 
@@ -697,7 +714,12 @@ function mathLines(){
   return s.join("; ");
 }
 async function analyze(){
-  if(!sample){ return; }
+  if(!BOOTED){ syncAnalyze(); return; }
+  if(!sample){
+    const o=el("analyse-out"); o.innerHTML="";
+    o.appendChild(txt("div","warnbox","No written review in this copy of the app. Save the hand anyway: it keeps your notes, the exact math, and it still feeds the Leaks tab and tomorrow\u2019s warm-up."));
+    return;
+  }
   const g=gather(), out=el("analyse-out"), btn=el("btn-analyze");
   if(!g.hand&&!g.pre){ out.innerHTML=""; out.appendChild(txt("div","warnbox","Add at least your hand and the preflop action before asking for a read.")); return; }
   btn.disabled=true; out.innerHTML="";
@@ -931,7 +953,7 @@ el("btn-analyze").onclick=analyze;
 el("btn-save").onclick=doSave;
 el("btn-clear").onclick=clearForm;
 
-fillSelects(); renderMath(); render(); boot();
+fillSelects(); renderMath(); syncAnalyze(); render(); boot();
 </script>
 </body>
 </html>
